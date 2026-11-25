@@ -6,11 +6,11 @@ description: "Run kubernetes-mcp-server against a local kind cluster, connect it
 subtitle: "Giving Claude full access to a local Kubernetes sandbox over MCP."
 ---
 
-I wanted Claude to drive my local Kubernetes cluster. Not just look at it. Create things, change them and tear them down.
+I wanted Claude to drive my local Kubernetes cluster. Not just look at it. Create a namespace. Deploy nginx. Scale it to three. Tear it all down.
 
 This lab gets you there in about 15 minutes. You'll run a kind cluster on your Mac, give an MCP server a cluster-admin identity, and plug it into Claude Desktop. Then you'll prove every verb works.
 
-<!-- TODO: add a screenshot of Claude listing namespaces -->
+{% image { src: "/assets/images/claude-k8s-namespaces.png", description: "Claude listing the cluster's nine namespaces, including the new mcp one.", classes: "center" } %}
 
 ## Why this server
 
@@ -20,7 +20,7 @@ There are a lot of Kubernetes MCP servers out there. None are official Kubernete
 - **The Kubernetes community uses it.** SIG Apps' [MCP Lifecycle Operator](https://mcp-lifecycle-operator.sigs.k8s.io/) uses it as its example server.
 - **It runs anywhere.** You can run it with npx, uvx, a native binary or a container.
 
-<!-- TODO: one line on why you care about MCP + K8s for your own work -->
+> Why I care: I can run my cluster by asking. No flags, no YAML, no hunting for the right `kubectl` incantation.
 
 ## What you need
 
@@ -82,19 +82,23 @@ This file holds one cluster, one user and one context. That's all the server wil
 API_SERVER="$(kubectl config view --minify \
   -o jsonpath='{.clusters[0].cluster.server}')"
 CA_FILE="/tmp/k8s-ca-$$.crt"
+KC="$HOME/.kube/mcp-admin.kubeconfig"
+
 kubectl config view --minify --raw \
   -o jsonpath='{.clusters[0].cluster.certificate-authority-data}' \
   | base64 -d > "$CA_FILE"
-KUBECONFIG_FILE="$HOME/.kube/mcp-admin.kubeconfig"
 
-kubectl config --kubeconfig="$KUBECONFIG_FILE" set-cluster mcp-cluster \
-  --server="$API_SERVER" --certificate-authority="$CA_FILE" --embed-certs=true
-kubectl config --kubeconfig="$KUBECONFIG_FILE" set-credentials mcp-admin \
+kubectl config --kubeconfig="$KC" set-cluster mcp-cluster \
+  --server="$API_SERVER" \
+  --certificate-authority="$CA_FILE" \
+  --embed-certs=true
+kubectl config --kubeconfig="$KC" set-credentials mcp-admin \
   --token="$TOKEN"
-kubectl config --kubeconfig="$KUBECONFIG_FILE" set-context mcp-admin-context \
-  --cluster=mcp-cluster --user=mcp-admin
-kubectl config --kubeconfig="$KUBECONFIG_FILE" use-context mcp-admin-context
-chmod 600 "$KUBECONFIG_FILE"
+kubectl config --kubeconfig="$KC" set-context mcp-admin-context \
+  --cluster=mcp-cluster \
+  --user=mcp-admin
+kubectl config --kubeconfig="$KC" use-context mcp-admin-context
+chmod 600 "$KC"
 rm -f "$CA_FILE"
 ```
 
@@ -154,7 +158,7 @@ kubectl get ns mcp-test   # after step 6: NotFound
 
 ### What I saw
 
-<!-- TODO: swap in your own output / screenshots -->
+{% imageGrid "ig-k8s-mcp", 3 %}
 
 My cluster has five nodes. Here's how each step went:
 
@@ -196,7 +200,5 @@ kind delete cluster --name mcp-lab
 Then delete the `kubernetes` block from your Claude Desktop config.
 
 ## Wrap up
-
-<!-- TODO: your takeaway. What will you use this for next? -->
 
 Setup took six steps, and Claude can now run anything in the cluster that you can run with kubectl. On a sandbox, that's what I want. On anything else, I'd start with `--read-only`.

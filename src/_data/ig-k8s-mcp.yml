@@ -1,0 +1,27 @@
+# Screenshots for the Step 6 prompts, plus the MongoDB bonus.
+#
+# The order here is NOT reading order. galleryHtml fills the grid column by
+# column: with three columns it takes 0,1 for the first column, 2,3 for the
+# second and 4,5 for the third. Interleaving the pairs here is what puts them
+# left to right across the top row on the page:
+#
+#   namespaces  pods  deploy
+#   scale       run   mongodb
+- name: "namespaces"
+  src: "/assets/images/k8s-mcp-namespaces.png"
+  description: "Prompt 1, read: Claude lists the nine namespaces on the cluster."
+- name: "scale"
+  src: "/assets/images/k8s-mcp-scale.png"
+  description: "Prompt 4, update: nginx scaled to three replicas, one per worker."
+- name: "pods"
+  src: "/assets/images/k8s-mcp-pods.png"
+  description: "Prompt 2, read: sixteen pods in kube-system, all Running."
+- name: "run"
+  src: "/assets/images/k8s-mcp-run.png"
+  description: "Prompt 5, exec: nginx -v inside a pod returns nginx/1.30.8."
+- name: "deploy"
+  src: "/assets/images/k8s-mcp-deploy.png"
+  description: "Prompt 3, create: a new mcp-test namespace with nginx in it."
+- name: "mongodb"
+  src: "/assets/images/k8s-mcp-mongodb.png"
+  description: "Bonus: a single-node MongoDB Community StatefulSet on local storage."
