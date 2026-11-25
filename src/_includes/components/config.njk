@@ -1,8 +1,10 @@
-{#- Settings the browser needs: where "home" is, and the baseurl the
-    client-side search has to prefix onto internal links. -#}
+{#- Settings the browser needs: where "home" is, the baseurl the client-side
+    search has to prefix onto internal links, and whether code blocks start
+    with their line numbers showing. -#}
 <script>
   window.QuirkyConfig = {
     home: {{ ('/' | relative_url) | dump | safe }},
-    baseurl: {{ (settings.baseurl | default('')) | dump | safe }}
+    baseurl: {{ (settings.baseurl | default('')) | dump | safe }},
+    lineNumbers: {{ (settings.code.lineNumbers | default(false)) | dump | safe }}
   };
 </script>

@@ -26,6 +26,15 @@ brand:
   theme: minio
   syntax: minio
 
+# -----------------------------------------------------------------------------
+# Code blocks.
+# -----------------------------------------------------------------------------
+code:
+  # Line numbers on every snippet. Off by default - most of the snippets here
+  # are a handful of lines and the numbers are noise. The toolbar above each
+  # block flips it either way for that block, whatever this says.
+  lineNumbers: false
+
 # The round portrait at the top of the nav column. Comment it out and the
 # nav simply starts with its first link.
 logo: assets/images/avatar.png

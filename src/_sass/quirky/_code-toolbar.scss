@@ -97,3 +97,92 @@
 .material-icons.md-18 {
   font-size: 18px;
 }
+
+// ----------------------------------------------------------------------------
+// Line numbers
+//
+// The gutter is a sibling <pre>, so it inherits the same font-size and the
+// same half-em vertical padding the code's <pre> gets from .highlight > pre.
+// Nothing here repeats those numbers - that is what keeps the two aligned.
+//
+// It is outside the element that scrolls, so the numbers hold their place
+// while a long line slides past underneath.
+// ----------------------------------------------------------------------------
+.code-gutter {
+  display: none;
+  flex: 0 0 auto;
+  margin: 0;
+  padding-right: 0.9em;
+  overflow: hidden;
+  text-align: right;
+  user-select: none;
+  -webkit-user-select: none;
+  opacity: 0.45;
+}
+
+.code-wrapper.is-numbered > .highlighter-rouge .highlight {
+  display: flex;
+  align-items: flex-start;
+}
+
+.code-wrapper.is-numbered .code-gutter {
+  display: block;
+}
+
+// The code's <pre> already carries margin-left: 1em from the syntax layer,
+// which becomes the gap between the numbers and the code. It also has to be
+// told it may shrink, or a long line pushes the gutter off the panel.
+.code-wrapper.is-numbered > .highlighter-rouge .highlight > pre:not(.code-gutter) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+// ----------------------------------------------------------------------------
+// Full screen
+//
+// The browser window, not the screen: a fixed overlay rather than the
+// Fullscreen API. See code-toolbar.js for why.
+//
+// 120 clears everything else on the page - the lightbox and the sidebar sit
+// at 100, the control rail at 7. The wrapper already paints
+// --syntax-container-color, so the overlay is opaque without a second rule.
+// ----------------------------------------------------------------------------
+.code-wrapper.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  margin: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+
+  // Nothing to focus visibly - the panel takes focus only so Escape and the
+  // arrow keys have somewhere to land.
+  &:focus {
+    outline: none;
+  }
+}
+
+// The header keeps its height; the code takes the rest and scrolls inside it
+// rather than the page scrolling behind the overlay.
+.code-wrapper.is-fullscreen > .code-header {
+  flex: 0 0 auto;
+  padding: 0.6rem 0.8rem 0.6rem 1.1rem;
+}
+
+.code-wrapper.is-fullscreen > .highlighter-rouge {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.code-wrapper.is-fullscreen > .highlighter-rouge pre {
+  padding: 1rem 1.1rem;
+}
+
+// Hold the page still underneath. Without this the body scrolls behind the
+// overlay whenever the code is shorter than the window.
+html.has-code-fullscreen,
+html.has-code-fullscreen body {
+  overflow: hidden;
+}

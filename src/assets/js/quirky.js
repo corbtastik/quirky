@@ -450,9 +450,12 @@
             return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
         }
 
-        // Both galleries open by setting display on their container, so the
-        // DOM is the only state this needs to read.
-        function lightboxOpen() {
+        // Anything that has taken over the window owns the keyboard with it.
+        // Both galleries open by setting display on their container, and a
+        // full-screen code block flags itself on <html>, so the DOM is the
+        // only state this needs to read.
+        function screenTaken() {
+            if (document.documentElement.classList.contains('has-code-fullscreen')) return true;
             var boxes = document.querySelectorAll('.lb-modal, [id^="ig-target-"]');
             for (var i = 0; i < boxes.length; i++) {
                 if (getComputedStyle(boxes[i]).display !== 'none') return true;
@@ -483,7 +486,7 @@
             if (e.ctrlKey || e.metaKey || e.altKey) return;
             if (e.isComposing || e.keyCode === 229) return;
             if ((e.key || '').toLowerCase() !== 'f') return;
-            if (typing(e.target) || lightboxOpen()) return;
+            if (typing(e.target) || screenTaken()) return;
             e.preventDefault();
             set(!html.hasAttribute('data-focus'));
         });

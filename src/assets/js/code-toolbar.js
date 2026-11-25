@@ -1,5 +1,6 @@
 /**
- * The toolbar above every code block: a label, download, copy and collapse.
+ * The toolbar above every code block: a label, download, copy, line numbers,
+ * full screen and collapse.
  *
  * Built here rather than in the template because the markdown pipeline emits a
  * bare block. The language comes off the `language-*` class the highlighter
@@ -35,8 +36,98 @@
 
     var ICON = {
         download: 'download', copy: 'content_copy', done: 'check',
-        collapse: 'expand_less', expand: 'expand_more'
+        collapse: 'expand_less', expand: 'expand_more',
+        full: 'fullscreen', exitFull: 'fullscreen_exit',
+        numbers: 'format_list_numbered'
     };
+
+    // settings.yml decides where every block starts; the toolbar overrides it
+    // for one block. Off unless the site says otherwise.
+    function numbersDefault() {
+        return !!(window.QuirkyConfig && window.QuirkyConfig.lineNumbers);
+    }
+
+    /**
+     * The gutter is a <pre> of its own, as a sibling of the code's <pre>.
+     *
+     * That is the whole trick for alignment: both pick up the same font-size
+     * from the base stylesheet and the same half-em top and bottom padding
+     * from .highlight > pre, so line N sits at the same height in each
+     * without a single number being copied between them.
+     *
+     * It sits outside the element that scrolls, so the numbers stay put while
+     * a long line slides past - and because `white-space: pre` means lines
+     * never wrap, the two can never drift.
+     */
+    function buildGutter(block) {
+        var code = block.querySelector('code');
+        var lines = (code ? code.textContent : '').replace(/\n$/, '').split('\n').length;
+        var gutter = document.createElement('pre');
+        gutter.className = 'code-gutter';
+        gutter.setAttribute('aria-hidden', 'true');   // decoration, not content
+        var out = [];
+        for (var i = 1; i <= lines; i++) out.push(i);
+        gutter.textContent = out.join('\n');
+        return gutter;
+    }
+
+    // ------------------------------------------------------------------
+    // Full screen
+    //
+    // One block holds the window at a time, so the open one is tracked here
+    // rather than hunted for in the DOM on every keystroke. It also means a
+    // second block cannot open behind the first.
+    //
+    // This fills the browser window, not the screen - a fixed overlay rather
+    // than the Fullscreen API. It keeps the page's theme and scrollbars, has
+    // no permission or gesture rules, and works on iOS Safari, which refuses
+    // the real API for anything that is not a video.
+    // ------------------------------------------------------------------
+    var open = null;   // { wrapper, button, wasCollapsed, setCollapsed }
+
+    function markFull(button, on) {
+        button.firstChild.textContent = on ? ICON.exitFull : ICON.full;
+        button.title = on ? 'Exit full screen' : 'Full screen';
+        button.setAttribute('aria-label', button.title);
+        button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    function exitFull(restoreFocus) {
+        if (!open) return;
+        var was = open;
+        open = null;
+        was.wrapper.classList.remove('is-fullscreen');
+        was.wrapper.removeAttribute('tabindex');
+        was.wrapper.removeAttribute('role');
+        was.wrapper.removeAttribute('aria-label');
+        document.documentElement.classList.remove('has-code-fullscreen');
+        // Put the block back the way it was found, collapsed or not.
+        if (was.wasCollapsed) was.setCollapsed(true);
+        markFull(was.button, false);
+        if (restoreFocus !== false) was.button.focus();
+    }
+
+    function enterFull(entry) {
+        exitFull(false);
+        entry.wasCollapsed = entry.wrapper.classList.contains('is-collapsed');
+        // A collapsed block full screen would be a window of header, so it
+        // opens on the way in and re-collapses on the way out.
+        if (entry.wasCollapsed) entry.setCollapsed(false);
+        entry.wrapper.classList.add('is-fullscreen');
+        entry.wrapper.setAttribute('role', 'dialog');
+        entry.wrapper.setAttribute('aria-label', 'Code, full screen');
+        entry.wrapper.setAttribute('tabindex', '-1');
+        document.documentElement.classList.add('has-code-fullscreen');
+        open = entry;
+        markFull(entry.button, true);
+        // Focus the panel so the arrow keys scroll the code and Escape has
+        // somewhere to land.
+        entry.wrapper.focus();
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && open) { e.preventDefault(); exitFull(); }
+    });
 
     function iconSpan(name) {
         var s = document.createElement('span');
@@ -128,18 +219,49 @@
 
         var toggle = makeButton('Collapse', ICON.collapse);
         toggle.setAttribute('aria-expanded', 'true');
-        toggle.addEventListener('click', function() {
+
+        // Pulled out of the click handler so full screen can drive it too -
+        // the two states have to agree, and only one of them should know how
+        // to write it.
+        function setCollapsed(collapsed) {
             // The block is hidden by a class on the wrapper rather than an
             // inline style, so the rule stays in the stylesheet.
-            var collapsed = wrapper.classList.toggle('is-collapsed');
+            wrapper.classList.toggle('is-collapsed', collapsed);
             toggle.firstChild.textContent = collapsed ? ICON.expand : ICON.collapse;
             toggle.title = collapsed ? 'Expand' : 'Collapse';
             toggle.setAttribute('aria-label', toggle.title);
             toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        }
+        toggle.addEventListener('click', function() {
+            setCollapsed(!wrapper.classList.contains('is-collapsed'));
+        });
+
+        var numbers = makeButton('Line numbers', ICON.numbers);
+        function setNumbers(on) {
+            if (on && !wrapper.querySelector('.code-gutter')) {
+                var highlight = block.querySelector('.highlight') || block;
+                highlight.insertBefore(buildGutter(block), highlight.firstChild);
+            }
+            wrapper.classList.toggle('is-numbered', on);
+            numbers.setAttribute('aria-pressed', on ? 'true' : 'false');
+            numbers.title = on ? 'Hide line numbers' : 'Line numbers';
+            numbers.setAttribute('aria-label', numbers.title);
+        }
+        numbers.addEventListener('click', function() {
+            setNumbers(!wrapper.classList.contains('is-numbered'));
+        });
+
+        var full = makeButton('Full screen', ICON.full);
+        full.setAttribute('aria-pressed', 'false');
+        full.addEventListener('click', function() {
+            if (open && open.wrapper === wrapper) exitFull();
+            else enterFull({ wrapper: wrapper, button: full, setCollapsed: setCollapsed });
         });
 
         actions.appendChild(download);
         actions.appendChild(copy);
+        actions.appendChild(numbers);
+        actions.appendChild(full);
         actions.appendChild(toggle);
         header.appendChild(name);
         header.appendChild(actions);
@@ -147,6 +269,9 @@
         block.parentNode.insertBefore(wrapper, block);
         wrapper.appendChild(header);
         wrapper.appendChild(block);
+
+        // Last, so the gutter is built against markup that is already in place.
+        setNumbers(numbersDefault());
     }
 
     QuirkyUtils.domReady(function() {
