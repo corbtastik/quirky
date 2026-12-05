@@ -7,3 +7,6 @@ _site/
 # Firebase CLI debug output
 .firebase/
 firebase-debug.log
+
+# IntelliJ IDEA
+.idea/

@@ -173,6 +173,14 @@ header[role="banner"] {
   padding: 1rem 1rem 0.6rem;
 }
 
+// The head is pinned over the top of the column, so a jump to an in-page
+// anchor would otherwise land the target underneath it. Anything that can be
+// a scroll target stops clear of it instead. 7rem is the head's 105px plus a
+// line of breathing room.
+main [id] {
+  scroll-margin-top: 7rem;
+}
+
 // Below the breakpoint the nav is a horizontal strip across the top. Sticking
 // that would pin two or three lines of links to the roof of a phone screen
 // and leave very little behind it, so only the search bar stays.

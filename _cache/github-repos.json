@@ -1,20 +1,7 @@
 {
   "user": "corbtastik",
-  "fetchedAt": "2026-11-27T14:56:04.177Z",
+  "fetchedAt": "2026-12-05T18:38:35.091Z",
   "repos": [
-    {
-      "name": "quirky",
-      "url": "https://github.com/corbtastik/quirky",
-      "description": "My soon to be new personal blog - quirky",
-      "language": "SCSS",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "homepage": "",
-      "isFork": false,
-      "isArchived": false,
-      "pushed": "2026-11-25T17:16:43Z"
-    },
     {
       "name": "buddy-and-the-bible",
       "url": "https://github.com/corbtastik/buddy-and-the-bible",
@@ -26,7 +13,20 @@
       "homepage": "https://buddy-and-the-bible.web.app/",
       "isFork": false,
       "isArchived": false,
-      "pushed": "2026-11-25T14:56:36Z"
+      "pushed": "2026-12-01T18:46:36Z"
+    },
+    {
+      "name": "quirky",
+      "url": "https://github.com/corbtastik/quirky",
+      "description": "My soon to be new personal blog - quirky",
+      "language": "SCSS",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "homepage": "",
+      "isFork": false,
+      "isArchived": false,
+      "pushed": "2026-11-27T15:02:32Z"
     },
     {
       "name": "yolo-11ty",
