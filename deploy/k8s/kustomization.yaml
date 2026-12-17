@@ -1,0 +1,7 @@
+# The base corbs-dc overlays. corbs-dc sets the namespace and the image tag;
+# this folder only says what the blog looks like in Kubernetes.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deployment.yaml
+  - service.yaml
