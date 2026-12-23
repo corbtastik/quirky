@@ -1,0 +1,43 @@
+{# NFL pencil swatches, one helmet per theme in _data/themes.json's NFL group.
+
+   Each swatch paints the pencil as it looks in the hand: the circle is the
+   pencil's body and the helmet is its lettering. The helmet is a classic
+   single-bar helmet in one solid colour: tall dome, deep face opening, big ear
+   hole and a bar facemask on a jaw mount.
+
+   A theme only stores its colours as dark and light mode, with the darker
+   colour as the dark-mode background, so lightBody lists the pencils whose
+   body is the lighter of the two. Those take their colours from light mode;
+   the rest from dark mode.
+
+   Each helmet is also a .theme-pill, so assets/ext/js/theme-sampler.js applies
+   the theme on click. The post must load the theme-vars and theme-sampler
+   scripts for that.
+
+   The loop tags trim preceding whitespace ({%-) because this include lands
+   inside Markdown, where a blank line would end the raw HTML block. #}
+{%- set lightBody = ["nfl-detroit-lions", "nfl-atlanta-falcons", "nfl-dallas-cowboys", "nfl-new-york-giants", "nfl-san-francisco-49ers", "nfl-denver-broncos", "nfl-seattle-seahawks", "nfl-new-york-jets", "nfl-tampa-bay-buccaneers", "nfl-oakland-raiders", "nfl-san-diego-chargers", "nfl-miami-dolphins", "nfl-new-orleans-saints", "nfl-st-louis-cardinals"] %}
+<div class="nfl-helmets">
+{%- for group in themes.groups %}
+{%- if group.label == "NFL Themes" %}
+{%- for theme in group.themes %}
+{%- set c = theme.light if theme.id in lightBody else theme.dark %}
+    <button type="button" class="theme-pill nfl-helmet" data-theme="{{ theme.id }}" title="Try the {{ theme.name }} theme">
+        <svg viewBox="0 0 100 100" role="img" aria-label="{{ theme.name }} helmet, {{ c.text }} on {{ c.bg }}">
+            <circle cx="50" cy="50" r="48" fill="{{ c.bg }}"/>
+            <g transform="translate(2.5 2)">
+                <path fill="{{ c.text }}" d="M12.5 69 C10 58 9 48 10 42 C12 26 26 16 44 16 C62 16 74 26 77.5 40 C78 42 77 45 75 45 C68 46 63 51 62 58 C61 63 59 67 57 70 L57 78 C55 80.5 52 81 49 80.5 L27 74.5 C24 72.5 20 71.5 17 72.5 C15 73 13 71 12.5 69 Z"/>
+                <circle cx="44" cy="63" r="4.3" fill="{{ c.bg }}"/>
+                <rect x="47.5" y="69.5" width="11" height="8.5" rx="2" fill="{{ c.text }}"/>
+                <circle cx="51.5" cy="73.8" r="1.4" fill="{{ c.bg }}"/>
+                <path fill="none" stroke="{{ c.text }}" stroke-linecap="round" stroke-width="4" d="M57 72 L84 70"/>
+                <path fill="none" stroke="{{ c.text }}" stroke-linecap="round" stroke-width="2.8" d="M57 76.5 L82.5 75.5 M83 70 L82.5 76"/>
+            </g>
+        </svg>
+        <span class="nfl-helmet-name">{{ theme.name }}</span>
+        <span class="nfl-helmet-hex is-family-monospace">{{ c.bg }} / {{ c.text }}</span>
+    </button>
+{%- endfor %}
+{%- endif %}
+{%- endfor %}
+</div>
