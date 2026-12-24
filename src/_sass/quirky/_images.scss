@@ -156,3 +156,38 @@ figure.about-portrait {
 img.image.no-zoom {
   pointer-events: none;
 }
+
+// ----------------------------------------------------------------------------
+// Linked images and the play button
+//
+// The image shortcode wraps an image in .image-link when given an href. The
+// link shrinks to the image so the play button centres on the picture, not
+// on the column, and it opens in a new tab. The button is white with a soft
+// shadow because it sits on a photograph, not on a theme colour.
+// ----------------------------------------------------------------------------
+.image-link {
+  display: block;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.image-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 5rem;
+  color: #fff;
+  opacity: 0.9;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.image-link:hover .image-play,
+.image-link:focus-visible .image-play {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.08);
+}

@@ -469,18 +469,54 @@ module.exports = function(eleventyConfig) {
     return html + "</div>";
   });
 
+  // A link to a player's Baseball-Reference page, opened in a new tab.
+  //
+  //   {% bbref "howarfr01", "Frank Howard" %}
+  //   {% bbref "ripkeca99", "Cal Ripken Sr.", "managers" %}
+  //
+  // The id is Baseball-Reference's own, from the player's page URL. Player
+  // pages sit in a folder named for the id's first letter; manager pages do
+  // not. An apostrophe in an id (o'brisy01) is escaped by hand, because
+  // encodeURIComponent leaves it alone.
+  eleventyConfig.addShortcode("bbref", function(id, name, kind = "players") {
+    const safe = String(id).replace(/'/g, "%27");
+    const path = kind === "players" ? `players/${safe[0]}/${safe}` : `${kind}/${safe}`;
+    return `<a href="https://www.baseball-reference.com/${path}.shtml" target="_blank" rel="noopener noreferrer">${name}</a>`;
+  });
+
   // A captioned image, resolved from _data/images.yml by name when given one.
+  //
+  // description is plain text: it is both the alt text and the caption.
+  // credit is optional HTML (a photographer, a licence link) that goes in the
+  // caption only, after the description - a link inside alt would be read
+  // aloud as markup and break the attribute.
+  //
+  // href makes the image a link that opens in a new tab, and play: true draws
+  // a play button over it - for a still that stands in for a video hosted
+  // elsewhere. A linked image takes no-zoom, so the click-to-scale handler in
+  // quirky-base.js stays out of the way and the click reaches the link.
   eleventyConfig.addShortcode("image", function(params = {}) {
     const images = this.ctx[params.imageData || "images"] || [];
     const img = params.name ? images.find(i => i.name === params.name) : null;
     const src = img?.src || params.src || "";
     const desc = img?.description || params.description || "";
+    const credit = img?.credit || params.credit || "";
+    const href = img?.href || params.href || "";
+    const play = Boolean(img?.play || params.play);
     const cls = params.classes || "";
 
-    if (desc) {
-      return `<figure class="${cls}"><img class="image ${cls}" alt="${desc}" src="${src}"><figcaption>${desc}</figcaption></figure>`;
+    let tag = `<img class="image ${cls}${href ? " no-zoom" : ""}" alt="${desc}" src="${src}">`;
+    if (href) {
+      const label = `${desc} (opens in a new tab)`;
+      const button = play ? `<span class="image-play material-icons" aria-hidden="true">play_circle_filled</span>` : "";
+      tag = `<a class="image-link" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label}">${tag}${button}</a>`;
     }
-    return `<img class="image ${cls}" alt="" src="${src}">`;
+
+    if (desc) {
+      const caption = credit ? `${desc} <span class="image-credit">${credit}</span>` : desc;
+      return `<figure class="${cls}">${tag}<figcaption>${caption}</figcaption></figure>`;
+    }
+    return tag;
   });
 
   // -------------------------------------------------------------------------

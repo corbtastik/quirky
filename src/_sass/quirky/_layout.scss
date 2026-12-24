@@ -199,8 +199,24 @@ section.post {
   }
 }
 
+// A wide table, such as a box score's line score, scrolls sideways on a
+// phone instead of pushing the whole page wider than the screen.
+.table-scroll {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+
+  table {
+    margin-bottom: 0;
+  }
+}
+
 figcaption {
   font-size: 0.875rem;
+
+  // The photographer and licence, set back from the description.
+  .image-credit {
+    opacity: 0.75;
+  }
 }
 
 // A rule runs the width of the column it divides. At 70% and centred it read

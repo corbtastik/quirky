@@ -1,7 +1,20 @@
 {
   "user": "corbtastik",
-  "fetchedAt": "2026-12-23T14:45:47.029Z",
+  "fetchedAt": "2026-12-24T18:32:23.637Z",
   "repos": [
+    {
+      "name": "quirky",
+      "url": "https://github.com/corbtastik/quirky",
+      "description": "My soon to be new personal blog - quirky",
+      "language": "SCSS",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "homepage": "",
+      "isFork": false,
+      "isArchived": false,
+      "pushed": "2026-12-23T15:25:33Z"
+    },
     {
       "name": "aistor-demo",
       "url": "https://github.com/corbtastik/aistor-demo",
@@ -14,19 +27,6 @@
       "isFork": false,
       "isArchived": false,
       "pushed": "2026-12-18T20:57:01Z"
-    },
-    {
-      "name": "quirky",
-      "url": "https://github.com/corbtastik/quirky",
-      "description": "My soon to be new personal blog - quirky",
-      "language": "SCSS",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "homepage": "",
-      "isFork": false,
-      "isArchived": false,
-      "pushed": "2026-12-05T18:43:12Z"
     },
     {
       "name": "buddy-and-the-bible",

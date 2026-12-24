@@ -1,0 +1,62 @@
+{# The old Arlington Stadium scoreboard, live.
+
+   A web take on the drawing at the top of the Arlington Stadium post: the
+   bulb message board, the line score, the game clock and the Texas-shaped
+   panel with the lineup, the count and the flag. assets/ext/js/texas-scoreboard.js
+   plays out the game from where the drawing leaves it - bottom of the 8th,
+   tied 4-4, B. Bell up with a full count - and starts over when it ends.
+
+   The post must load the texas-scoreboard stylesheet and script.
+
+   The Texas outline is a simplified projection of the state's borders.
+
+   No blank lines: this include lands inside Markdown, where a blank line
+   would end the raw HTML block. #}
+<div class="txsb" data-txsb>
+    <div class="txsb-board">
+        <div class="txsb-main">
+            <div class="txsb-top">
+                <canvas class="txsb-matrix" aria-hidden="true"></canvas>
+                <div class="txsb-clock" data-txsb-clock>06:15</div>
+            </div>
+            <div class="txsb-linescore" data-txsb-linescore></div>
+        </div>
+        <svg class="txsb-texas" viewBox="-12 -12 548 525" role="img" aria-label="Texas-shaped panel with the lineup and the count">
+            <path class="txsb-texas-shape" d="M146 5 L268 5 L268 95 L300 103 L328 117 L352 126 L380 133 L404 129 L436 129 L460 126 L488 140 L506 143 L506 168 L506 215 L512 262 L520 295 L514 323 L480 339 L456 360 L412 384 L380 417 L372 449 L380 496 L382 498 L340 491 L304 473 L288 426 L256 388 L240 351 L212 320 L172 318 L160 328 L144 356 L116 342 L88 323 L80 300 L52 267 L28 243 L4 225 L4 215 L146 215 Z"/>
+            <g class="txsb-flag" transform="translate(330 0)" role="img" aria-label="Texas flag">
+                <rect x="-5" y="-5" width="170" height="117" rx="4" fill="#E4E4E4"/>
+                <rect width="160" height="107" fill="#FFFFFF"/>
+                <rect y="53.5" width="160" height="53.5" fill="#BF0A30"/>
+                <rect width="53" height="107" fill="#002868"/>
+                <polygon fill="#FFFFFF" points="26.5,36 30.3,47.4 42.2,47.4 32.5,54.4 36.2,65.8 26.5,58.8 16.8,65.8 20.5,54.4 10.8,47.4 22.7,47.4"/>
+            </g>
+            <text class="txsb-t txsb-t-head" x="158" y="42">TEXAS</text>
+            <g data-txsb-lineup></g>
+            <text class="txsb-t txsb-t-small" x="64" y="266">INNING</text>
+            <text class="txsb-t txsb-t-inning" x="92" y="298" data-txsb-inning>B 8</text>
+            <text class="txsb-t txsb-t-label" x="290" y="172">AT BAT</text>
+            <text class="txsb-t txsb-t-name" x="290" y="206" data-txsb-batter>B. BELL</text>
+            <text class="txsb-t txsb-t-label" x="290" y="250">BALLS</text>
+            <text class="txsb-t txsb-t-big" x="448" y="252" data-txsb-balls>3</text>
+            <text class="txsb-t txsb-t-label" x="290" y="286">STRIKE</text>
+            <text class="txsb-t txsb-t-big" x="448" y="288" data-txsb-strikes>2</text>
+            <text class="txsb-t txsb-t-label" x="290" y="322">OUTS</text>
+            <text class="txsb-t txsb-t-big" x="448" y="324" data-txsb-outs>1</text>
+            <g class="txsb-bases" transform="translate(330 404)">
+                <rect class="txsb-base" data-txsb-base="1" x="20" y="-8" width="16" height="16" transform="rotate(45 28 0)"/>
+                <rect class="txsb-base" data-txsb-base="2" x="-8" y="-36" width="16" height="16" transform="rotate(45 0 -28)"/>
+                <rect class="txsb-base" data-txsb-base="3" x="-36" y="-8" width="16" height="16" transform="rotate(45 -28 0)"/>
+            </g>
+        </svg>
+    </div>
+    <div class="txsb-band" aria-hidden="true">
+        <span class="txsb-star">★</span>
+        {%- for ch in "ARLINGTON STADIUM" | list %}<span class="txsb-letter" style="--i: {{ loop.index0 }}">{{ ch if ch != " " else "&nbsp;" | safe }}</span>{%- endfor %}
+        <span class="txsb-star">★</span>
+    </div>
+    <div class="txsb-controls">
+        <button type="button" class="txsb-button" data-txsb-toggle>Pause</button>
+        <button type="button" class="txsb-button" data-txsb-reset>New game</button>
+        <span class="txsb-status" data-txsb-status aria-live="polite"></span>
+    </div>
+</div>
