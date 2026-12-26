@@ -368,6 +368,17 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addShortcode("toc", (header = "h2", text = "Table of Contents") =>
     `<${header} id="table-of-contents" class="no-toc">${text}</${header}><div id="toc"></div>`);
 
+  // A responsive 16:9 YouTube embed with an optional caption (HTML).
+  //
+  //   {% youtube "VIZB9O24BEE", "Robin Ventura, Nolan Ryan duke it out" %}
+  //
+  // youtube-nocookie.com sets no cookies until the reader presses play.
+  eleventyConfig.addShortcode("youtube", function(id, title = "", caption = "") {
+    const safeTitle = String(title).replace(/"/g, "&quot;");
+    const cap = caption ? `<figcaption>${caption}</figcaption>` : "";
+    return `<figure class="video-embed"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${safeTitle}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>${cap}</figure>`;
+  });
+
   eleventyConfig.addShortcode("video", function() {
     const videos = this.ctx.videos || [];
     return videos.slice(0, 2).map(v =>

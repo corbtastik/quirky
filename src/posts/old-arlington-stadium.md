@@ -8,6 +8,11 @@ ext_css:
   - texas-scoreboard
 ext_js:
   - texas-scoreboard
+may_1977_images:
+  - src: "https://upload.wikimedia.org/wikipedia/commons/0/00/FrankLucchesiFlickr.jpg"
+    description: "Manager Frank Lucchesi, May 1977. Photo: twm1340, CC BY-SA 2.0."
+  - src: "https://upload.wikimedia.org/wikipedia/commons/6/6f/Gaylord_Perry_in_1977.jpg"
+    description: "Gaylord Perry, that same May. Photo: twm1340, CC BY-SA 2.0."
 stadium_images:
   - src: "https://upload.wikimedia.org/wikipedia/commons/0/0f/AdrianDevineFlickr.jpg"
     description: "Pitcher Adrian Devine before a Blue Jays game, May 1977. Photo: twm1340, CC BY-SA 2.0."
@@ -61,8 +66,6 @@ They saved their best for last. In 1971, {% bbref "ripkeca99", "Cal Ripken Sr.",
 
 The WBAP-TV color film shows light gray button-front jerseys with SPURS across the chest in dark blue block letters outlined in red. Caps, helmets and stirrups were dark blue, and the caps had a small script mark.
 
-By 1971 the colors were blue, red and white. I can’t tell if the jersey changed.
-
 Two more from that final year:
 
 - **Tommy Vandergriff Night.** A *Fort Worth Star-Telegram* photo of the crowd against the Memphis Blues. [See it at UT Arlington](https://mavmatrix.uta.edu/specialcollections_startelegram1970s/2165/).
@@ -72,7 +75,7 @@ Two more from that final year:
 
 Mayor Tom Vandergriff wanted a big-league team. After 1971, he got one. The Washington Senators moved here and became the Rangers.
 
-Arlington added seats, mostly aluminum benches around the outfield. Turnpike Stadium became Arlington Stadium.
+Arlington added seats, mostly aluminum benches around the outfield. Turnpike Stadium became <a href="https://en.wikipedia.org/wiki/Arlington_Stadium" target="_blank" rel="noopener noreferrer">Arlington Stadium</a>.
 
 Vandergriff threw out the first pitch on April 21, 1972. {% bbref "howarfr01", "Frank Howard" %} homered to deep center in the first, and the Rangers beat the California Angels 7–6 before 20,105 fans.
 
@@ -156,9 +159,9 @@ In 1976, President Gerald Ford threw out a first pitch, and Frank Liberto starte
 
 {% image { src: "https://upload.wikimedia.org/wikipedia/commons/2/22/President_Gerald_R._Ford_Throws_Out_the_First_Pitch_at_the_Texas_Rangers%27_Opening_Day_Baseball_Game_-_NARA_-_6829632.jpg", description: "President Ford’s first pitch from the stands, April 9, 1976.", credit: '<a href="https://commons.wikimedia.org/wiki/File:President_Gerald_R._Ford_Throws_Out_the_First_Pitch_at_the_Texas_Rangers%27_Opening_Day_Baseball_Game_-_NARA_-_6829632.jpg">William Fitz-Patrick, Gerald R. Ford Presidential Library</a>, public domain', classes: "center" } %}
 
-{% image { src: "https://upload.wikimedia.org/wikipedia/commons/0/00/FrankLucchesiFlickr.jpg", description: "Manager Frank Lucchesi, May 1977.", credit: '<a href="https://commons.wikimedia.org/wiki/File:FrankLucchesiFlickr.jpg">twm1340</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>', classes: "center" } %}
+{% imageGrid "may_1977_images", 2 %}
 
-{% image { src: "https://upload.wikimedia.org/wikipedia/commons/6/6f/Gaylord_Perry_in_1977.jpg", description: "Gaylord Perry, that same May.", credit: '<a href="https://commons.wikimedia.org/wiki/File:Gaylord_Perry_in_1977.jpg">twm1340</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>', classes: "center" } %}
+*Manager Frank Lucchesi and Gaylord Perry, May 1977. Photos: [twm1340](https://commons.wikimedia.org/wiki/File:FrankLucchesiFlickr.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).*
 
 ## The Texas scoreboard
 
@@ -182,11 +185,25 @@ On August 22, 1989, {% bbref "ryanno01", "Nolan Ryan" %} struck out {% bbref "he
 
 On May 1, 1991, Ryan, 44, struck out 16 Blue Jays, the last one {% bbref "alomaro01", "Roberto Alomar" %}. It was his seventh no-hitter. Texas won 3–0.
 
-On August 4, 1993, Ryan hit {% bbref "venturo01", "Robin Ventura" %} with a pitch. Ventura charged the mound. You know the rest.
-
 {% image { src: "https://upload.wikimedia.org/wikipedia/commons/9/90/Arlington_Stadium_1992_-_1.jpg", description: "Detroit at Texas, August 16, 1992.", credit: '<a href="https://commons.wikimedia.org/wiki/File:Arlington_Stadium_1992_-_1.jpg">Mike Fitzpatrick</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>', classes: "center" } %}
 
 {% image { src: "https://upload.wikimedia.org/wikipedia/commons/7/7a/Arlington_Stadium_1992_-_2.jpg", description: "Nolan Ryan pitches to Travis Fryman.", credit: '<a href="https://commons.wikimedia.org/wiki/File:Arlington_Stadium_1992_-_2.jpg">Mike Fitzpatrick</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>', classes: "center" } %}
+
+## Ryan and Ventura
+
+On August 4, 1993, the White Sox came to town. Ryan was 46, in his last season. {% bbref "venturo01", "Robin Ventura" %} was 26.
+
+Ventura singled in a run his first time up. In the third, Ryan hit him on the right elbow.
+
+Ventura dropped his bat, threw his helmet and charged the mound. Ryan caught him in a headlock and hit him about six times on the head. The benches emptied. {% bbref "rodriiv01", "Iván Rodríguez" %} pulled at Ventura from behind.
+
+The umpires threw Ventura out. Ryan stayed in. He went seven innings and gave up two runs. Texas scored five in the sixth and won 5–2 before 32,312.
+
+The league suspended Ventura two games and fined him $1,500. Ryan got nothing. The two made peace in 2012.
+
+{% youtube "VIZB9O24BEE", "Robin Ventura, Nolan Ryan duke it out", "The fight, from MLB’s YouTube channel." %}
+
+The best photo of the headlock is an AP shot by Linda Kaye. [See it in SABR’s Rucker Archive](https://sabr.org/sabr-rucker-archive/ryanno01_08/).
 
 ## The last game
 
@@ -216,5 +233,8 @@ More of the old park, from 1977 to 1992. Click a photo to enlarge it.
 - [Arlington Stadium, Texas State Historical Association](https://www.tshaonline.org/handbook/entries/arlington-stadium)
 - [Arlington Stadium, SABR ballpark history](https://sabr.org/bioproj/park/arlington-stadium-texas/)
 - [Arlington Stadium’s memorable moments, SABR](https://sabr.org/journal/article/arlington-stadiums-memorable-moments/)
+- [August 4, 1993: Ventura, White Sox knuckle under against Nolan Ryan, Rangers, SABR](https://sabr.org/gamesproj/game/august-4-1993-ventura-white-sox-knuckle-under-against-nolan-ryan-rangers/)
+- [Nolan Ryan–Robin Ventura fight: 13 things you should know, ESPN](https://www.espn.com/mlb/story/_/id/13375928/nolan-ryan-robin-ventura-fight-anniversary-13-things-know)
+- [Box score, August 4, 1993, Baseball-Reference](https://www.baseball-reference.com/boxes/TEX/TEX199308040.shtml)
 - [October 3, 1993: the last game at Arlington Stadium, SABR](https://sabr.org/gamesproj/game/october-3-1993-with-nolan-ryan-watching-george-brett-collects-final-hit-in-last-game-at-arlington-stadium/)
 - [Rangers franchise timeline, MLB.com](https://www.mlb.com/rangers/history/timeline-1990s)
