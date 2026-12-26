@@ -16,6 +16,11 @@ const yaml = require("js-yaml");
  * morning's editing would otherwise exhaust the quota. Inside the TTL the
  * cached copy is used without asking.
  *
+ * The cache's age is the file's modified time, not a timestamp inside it, and
+ * the file is rewritten only when the repos themselves change. A refresh that
+ * finds nothing new just touches the file. So the committed cache changes
+ * only when the GitHub page would.
+ *
  * Set GITHUB_TOKEN to raise the limit; it is only ever read for public data.
  */
 
@@ -29,7 +34,8 @@ function loadSettings() {
 
 function readCache() {
   try {
-    return JSON.parse(fs.readFileSync(CACHE_FILE, "utf8"));
+    const data = JSON.parse(fs.readFileSync(CACHE_FILE, "utf8"));
+    return { ...data, savedAt: fs.statSync(CACHE_FILE).mtimeMs };
   } catch (e) {
     return null;
   }
@@ -37,8 +43,15 @@ function readCache() {
 
 function writeCache(payload) {
   try {
+    const text = JSON.stringify(payload, null, 2) + "\n";
+    const current = fs.existsSync(CACHE_FILE) ? fs.readFileSync(CACHE_FILE, "utf8") : null;
+    if (text === current) {
+      const now = new Date();
+      fs.utimesSync(CACHE_FILE, now, now);   // fresh again, but no diff to commit
+      return;
+    }
     fs.mkdirSync(path.dirname(CACHE_FILE), { recursive: true });
-    fs.writeFileSync(CACHE_FILE, JSON.stringify(payload, null, 2) + "\n");
+    fs.writeFileSync(CACHE_FILE, text);
   } catch (e) {
     console.warn(`[repos] could not write cache: ${e.message}`);
   }
@@ -68,7 +81,11 @@ async function fetchRepos(user) {
   return all;
 }
 
-/** Only the fields the page renders, so the cache stays small and readable. */
+/**
+ * Only the fields the page renders, so the cache stays small and readable.
+ * The page shows the push date as a day, so the time is dropped: a push
+ * later the same day leaves the cache as it was.
+ */
 function shape(repo) {
   return {
     name: repo.name,
@@ -81,7 +98,7 @@ function shape(repo) {
     homepage: repo.homepage || "",
     isFork: !!repo.fork,
     isArchived: !!repo.archived,
-    pushed: repo.pushed_at
+    pushed: (repo.pushed_at || "").slice(0, 10)
   };
 }
 
@@ -94,7 +111,7 @@ module.exports = async function() {
 
   const ttlMs = (config.cacheMinutes ?? 60) * 60 * 1000;
   const cached = readCache();
-  const age = cached && cached.fetchedAt ? Date.now() - Date.parse(cached.fetchedAt) : Infinity;
+  const age = cached ? Date.now() - cached.savedAt : Infinity;
 
   let repos;
   if (cached && cached.user === user && age < ttlMs) {
@@ -102,10 +119,10 @@ module.exports = async function() {
   } else {
     try {
       repos = (await fetchRepos(user)).map(shape);
-      writeCache({ user, fetchedAt: new Date().toISOString(), repos });
+      writeCache({ user, repos });
     } catch (e) {
       if (cached && cached.repos) {
-        console.warn(`[repos] GitHub request failed (${e.message}); using the cached copy from ${cached.fetchedAt}`);
+        console.warn(`[repos] GitHub request failed (${e.message}); using the cached copy from ${new Date(cached.savedAt).toISOString()}`);
         repos = cached.repos;
       } else {
         // A page listing nothing is better than a build that cannot run at

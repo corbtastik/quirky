@@ -95,7 +95,8 @@ github:
 
 Every good response is written to `_cache/github-repos.json`. That copy is
 used whenever the request fails, so a clone with no network still builds the
-page. **Commit the cache.**
+page. **Commit the cache.** The file is rewritten only when the repos change,
+so it shows up in a commit only when the GitHub page would change too.
 
 The cache is also a throttle. Unauthenticated GitHub allows 60 requests an
 hour per IP, and `eleventy --serve` re-runs data files on every rebuild. Set

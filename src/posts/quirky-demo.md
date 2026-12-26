@@ -11,7 +11,6 @@ tags:
 permalink: /posts/quirky-demo/
 ext_js:
 - custom
-- theme-vars
 - theme-sampler
 ext_css:
 - custom

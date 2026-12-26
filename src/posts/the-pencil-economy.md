@@ -7,7 +7,6 @@ subtitle: "Ten cents, one pencil, and a market of our own."
 ext_css:
   - nfl-helmets
 ext_js:
-  - theme-vars
   - theme-sampler
 ---
 
