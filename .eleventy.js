@@ -279,7 +279,6 @@ module.exports = function(eleventyConfig) {
 
   eleventyConfig.addFilter("replace", (str, search, replace) => str ? str.split(search).join(replace) : "");
   eleventyConfig.addFilter("remove", (str, search) => str ? str.split(search).join("") : "");
-  eleventyConfig.addFilter("split", (str, sep) => str ? str.split(sep) : []);
   eleventyConfig.addFilter("default", (val, def) => val ?? def);
   eleventyConfig.addFilter("size", val => val ? val.length : 0);
 
@@ -287,11 +286,6 @@ module.exports = function(eleventyConfig) {
   // without having to know that "note" is in the same list.
   eleventyConfig.addFilter("topics", topicsOf);
 
-  // Topic slugs are the display name, so /tag/<name> needs no separate field.
-  eleventyConfig.addFilter("slug", str => String(str || "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, ""));
 
   // -------------------------------------------------------------------------
   // Shortcodes
@@ -359,14 +353,8 @@ module.exports = function(eleventyConfig) {
     return grid;
   }
 
-  eleventyConfig.addShortcode("arrow", link =>
-    `<a href="${link || "#"}" class="quirky-to-top"><span class="material-icons md-36">keyboard_double_arrow_up</span></a>`);
-
   eleventyConfig.addShortcode("code", (label = "") =>
     `<div class="quirky-code-header"><span class="code-label">${label}</span><span class="copy-icon material-icons md-24">copy_all</span></div>\n\n`);
-
-  eleventyConfig.addShortcode("toc", (header = "h2", text = "Table of Contents") =>
-    `<${header} id="table-of-contents" class="no-toc">${text}</${header}><div id="toc"></div>`);
 
   // A season-by-season win-loss chart: one bar per season, up for games
   // over .500, down for games under. The bars take the reader's theme colors.
@@ -448,38 +436,26 @@ module.exports = function(eleventyConfig) {
 
   // A responsive 16:9 YouTube embed with an optional caption (HTML).
   //
-  //   {% youtube "VIZB9O24BEE", "Robin Ventura, Nolan Ryan duke it out" %}
+  //   {% video "VIZB9O24BEE", "Robin Ventura, Nolan Ryan duke it out" %}
+  //   {% video "https://youtu.be/VIZB9O24BEE", "Title", "A caption." %}
+  //
+  // The first argument is a video ID or any YouTube URL that contains one.
+  // The title is for screen readers; the caption shows under the video.
   //
   // youtube-nocookie.com sets no cookies until the reader presses play.
-  eleventyConfig.addShortcode("youtube", function(id, title = "", caption = "") {
+  eleventyConfig.addShortcode("video", function(idOrUrl, title = "", caption = "") {
+    const id = String(idOrUrl).match(/(?:embed\/|youtu\.be\/|[?&]v=)([\w-]{11})/)?.[1] || idOrUrl;
     const safeTitle = String(title).replace(/"/g, "&quot;");
     const cap = caption ? `<figcaption>${caption}</figcaption>` : "";
     return `<figure class="video-embed"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${safeTitle}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>${cap}</figure>`;
   });
 
-  eleventyConfig.addShortcode("video", function() {
-    const videos = this.ctx.videos || [];
-    return videos.slice(0, 2).map(v =>
-      `<div class="quirky-video"><iframe src="${v.src}"></iframe><p>${v.description}</p></div>`
-    ).join("\n");
-  });
-
-  // A layout icon: the page in miniature, three blocks in the order the
-  // layout puts them.
-  //
-  // Material Icons has no glyph for "three things in this order", and six
-  // permutations need six distinct pictures, so these are drawn. The widths
-  // carry the meaning - a narrow solid bar is the control rail, a medium
-  // block is the nav, and the wide ruled box is the content - which is what
-  // lets someone read the arrangement off the icon rather than the tooltip.
-  //
-  // currentColor throughout, so the icons take the theme like every other
-  // control in the column.
   // The six layout buttons draw the page in miniature: this rail as a column
   // of three dots, the nav as a solid block, the content as an open box, in
   // the order the layout puts them. Material Icons has no set of six glyphs
   // that differ only in the order of the same three parts, so they are drawn
-  // here. They are the only hand-drawn icons in the chrome.
+  // here. They are the only hand-drawn icons in the chrome. currentColor
+  // throughout, so the icons take the theme like every other control.
   //
   // Every shape spans the same two lines. TOP and BOT are the outer visual
   // edges, and each shape is placed so its outside - not its centre line -
@@ -546,16 +522,6 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addShortcode("lightbox", function(name) {
     name = name || "lb-images";
     return galleryHtml("lb", name, this.ctx[name] || [], 4);
-  });
-
-  eleventyConfig.addShortcode("flexbox", (columns = 1, fill = "") => {
-    let html = '<div class="columns">';
-    for (let i = 1; i <= columns; i++) {
-      const cls = fill || "accent-color";
-      const content = fill || i;
-      html += `<div class="column"><div class="cell ${cls}">${content}</div></div>`;
-    }
-    return html + "</div>";
   });
 
   // A link to a player's Baseball-Reference page, opened in a new tab.

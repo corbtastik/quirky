@@ -193,7 +193,9 @@ Tables are great for structured data.
 
 ## YouTube Videos
 
-{% video %}
+{% video "fOXxVtYDRuE", "Pet friends", "Pet Friends 2020, a bad year for people, purfect for pets!" %}
+
+{% video "yY6LPjCa0So", "Kitty at computer", "Some kitties chase lasers, this one chases cursors." %}
 
 ---
 

@@ -205,7 +205,7 @@ The umpires threw Ventura out. Ryan stayed in. He went seven innings and gave up
 
 The league suspended Ventura two games and fined him $1,500. Ryan got nothing. The two made peace in 2012.
 
-{% youtube "VIZB9O24BEE", "Robin Ventura, Nolan Ryan duke it out", "The fight, from MLB’s YouTube channel." %}
+{% video "VIZB9O24BEE", "Robin Ventura, Nolan Ryan duke it out", "The fight, from MLB’s YouTube channel." %}
 
 The best photo of the headlock is an AP shot by Linda Kaye. [See it in SABR’s Rucker Archive](https://sabr.org/sabr-rucker-archive/ryanno01_08/).
 

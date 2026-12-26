@@ -12,6 +12,16 @@ permalink: /posts/videos/
 
 ## Videos
 
-Embed videos using the `video` shortcode.
+Embed a YouTube video with the `video` shortcode. Pass the video ID (or any
+YouTube URL), a title for screen readers, and an optional caption. The video
+fills the column at 16:9.
 
-{% video "https://www.youtube.com/embed/OLpeX4RRo28" %}
+{% raw %}
+```html
+{% video "fOXxVtYDRuE", "Pet friends", "Pet Friends 2020, a bad year for people, purfect for pets!" %}
+```
+{% endraw %}
+
+{% video "fOXxVtYDRuE", "Pet friends", "Pet Friends 2020, a bad year for people, purfect for pets!" %}
+
+{% video "yY6LPjCa0So", "Kitty at computer", "Some kitties chase lasers, this one chases cursors." %}

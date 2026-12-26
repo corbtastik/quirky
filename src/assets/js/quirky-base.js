@@ -2,8 +2,8 @@
  * Quirky's behaviour layer, as carried over for the sample posts.
  *
  * It drives the galleries the {% imageGrid %} and {% lightbox %} shortcodes
- * emit, builds a table of contents for {% toc %}, and adds the tab, sortable
- * table and click-to-enlarge behaviour the demo posts document.
+ * emit, and adds the tab, sortable table and click-to-enlarge behaviour the
+ * demo posts document.
  *
  * Two blocks from the original are deliberately NOT here:
  *
@@ -126,46 +126,6 @@
     };
 
     // ------------------------------------------------------------------------
-    // Table of Contents
-    // ------------------------------------------------------------------------
-    function buildToc(maxDepth) {
-        maxDepth = maxDepth || 5;
-        var tags = ["h2", "h3", "h4", "h5", "h6"].slice(0, maxDepth);
-        var elements = document.querySelectorAll(tags.join(","));
-        var headers = [];
-
-        elements.forEach(function(el) {
-            if (!el.classList.contains("no-toc")) {
-                var text = el.innerText;
-                var id = text.toLowerCase().split(" ").join("-");
-                el.setAttribute("id", id);
-                headers.push({ id: id, text: text, level: tags.indexOf(el.tagName.toLowerCase()) });
-            }
-        });
-
-        return buildTocTree(headers);
-    }
-
-    function buildTocTree(headers) {
-        if (headers.length === 0) return "";
-        var list = [], nextLevel = [], lastLevel = -1;
-
-        headers.forEach(function(h) {
-            if (lastLevel !== -1 && lastLevel < h.level) {
-                nextLevel.push(h);
-                return;
-            }
-            if (nextLevel.length > 0) list[list.length - 1] += buildTocTree(nextLevel);
-            lastLevel = h.level;
-            list.push('<a href="#' + h.id + '">' + h.text + '</a>');
-            nextLevel = [];
-        });
-        if (nextLevel.length > 0) list[list.length - 1] += buildTocTree(nextLevel);
-
-        return '<ul>' + list.map(function(i) { return '<li>' + i + '</li>'; }).join('') + '</ul>';
-    }
-
-    // ------------------------------------------------------------------------
     // Quirky main controller
     // ------------------------------------------------------------------------
     function Quirky() {
@@ -209,12 +169,6 @@
                     }
                 }
             });
-
-            // Table of contents
-            var toc = document.getElementById("toc");
-            var tocSidebar = document.getElementById("toc-sidebar");
-            if (toc) { toc.classList.add("nav-menu"); toc.innerHTML = buildToc(); }
-            if (tocSidebar) { tocSidebar.classList.add("nav-menu"); tocSidebar.innerHTML = buildToc(3); }
 
             // Tabs
             document.querySelectorAll('.quirky-tab-button').forEach(function(btn) {
