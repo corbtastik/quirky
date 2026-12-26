@@ -7,10 +7,6 @@
   against a rule; the section takes everything else. Below $break-stack the two
   stack and the nav turns into a horizontal strip.
 
-  Two variants, selected by `wide`:
-    normal  nav column + section       (the stream, notes, pages)
-    wide    no nav column, same measure as main  (life in weeks)
-
   Leaf layouts set `sectionClass` to pick between the two content styles:
     posts   a list - tight rows, dates on the right
     post    prose - wider measure, headings, paragraphs
@@ -21,18 +17,6 @@
     the stream uses it to make the nav and the search bar stick. -#}
 <body id="quirky-site"{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
   {% include "components/to-top.njk" %}
-  {% if wide %}
-  <div id="quirky-wide" class="quirky-wide">
-    <header class="quirky-wide-header">
-      <h1 class="header-title">
-        <a href="{{ '/' | relative_url }}">{{ settings.name }}</a>
-        <span class="header-title-sep">/</span>
-        <span class="header-title-page">{{ title }}</span>
-      </h1>
-    </header>
-    {{ content | safe }}
-  </div>
-  {% else %}
   <main role="main">
     <header role="banner">
       {% include "components/nav.njk" %}
@@ -48,7 +32,6 @@
       </footer>
     </section>
   </main>
-  {% endif %}
   {% include "components/scripts.njk" %}
 </body>
 </html>

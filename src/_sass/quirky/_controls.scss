@@ -171,16 +171,14 @@ main[role="main"] > section { order: 2; }
 // ----------------------------------------------------------------------------
 
 [data-align="left"] {
-  main[role="main"],
-  .quirky-wide {
+  main[role="main"] {
     margin-left: 0;
     margin-right: auto;
   }
 }
 
 [data-align="right"] {
-  main[role="main"],
-  .quirky-wide {
+  main[role="main"] {
     margin-left: auto;
     margin-right: 0;
   }

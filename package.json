@@ -1,7 +1,7 @@
 {
   "name": "quirky-11ty",
   "version": "1.0.0",
-  "description": "A notes site - chronological stream, topic piles, life in weeks - built on the Yolo styling framework",
+  "description": "A notes site - chronological stream and topic piles - built on the Yolo styling framework",
   "main": ".eleventy.js",
   "scripts": {
     "build": "eleventy",

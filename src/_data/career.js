@@ -7,8 +7,7 @@ const yaml = require("js-yaml");
  *
  * Turns the roles in careerRoles.yml into blocks positioned along one shared
  * time axis, plus the year ticks under them. The arithmetic lives here rather
- * than in the template for the same reason the week grid's does: Nunjucks has
- * no date maths, and "how far along the axis does April 2022 sit" is not
+ * than in the template because Nunjucks has no date maths, and "how far along the axis does April 2022 sit" is not
  * something to express in template tags.
  *
  * Every block is placed as a percentage of the whole span, so the band is

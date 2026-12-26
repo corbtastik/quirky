@@ -1,7 +1,6 @@
 # quirky
 
-A notes site. A chronological stream, the same notes re-sorted by tag, and a
-life-in-weeks grid.
+A notes site. A chronological stream and the same notes re-sorted by tag.
 
 Built with [Eleventy](https://www.11ty.dev/). 
 
@@ -48,7 +47,6 @@ permalink: false
 | `/tags/` | `src/tags.njk` - every topic and its count |
 | `/tag/<name>/` | `src/tag.njk` - one page per topic |
 | `/github/` | `src/github.njk` and `src/_data/repos.js` |
-| `/life-in-weeks/` | `src/life-in-weeks.njk` and `src/_data/life-in-weeks.yml` |
 | `/about/`, `/cv/` | `src/about.md`, `src/cv.md` |
 | feeds and sitemap | the matching `.njk` files in `src/` |
 
@@ -72,13 +70,12 @@ the first paint, so the compiled-in theme never flashes.
 
 Site colours are bound in `src/_sass/quirky/_theme.scss`. That file points
 only at theme tokens. It is what lets the palette picker repaint everything at
-once, the week grid included.
+once.
 
 ## Settings
 
 `src/_data/settings.yml` holds the site name and description, the theme, the
-portrait at the top of the nav, the profile links, and the birth date the week
-grid counts from.
+portrait at the top of the nav, and the profile links.
 
 Set `url` before a production build. The feeds and the sitemap need an
 absolute origin.
@@ -103,12 +100,6 @@ page. **Commit the cache.**
 The cache is also a throttle. Unauthenticated GitHub allows 60 requests an
 hour per IP, and `eleventy --serve` re-runs data files on every rebuild. Set
 `GITHUB_TOKEN` in the environment to raise the limit.
-
-## Life in weeks
-
-One box per week between `weeks.born` and `weeks.born + weeks.years`, around
-4,700 of them. The grid is precomputed in `src/_data/weeksGrid.js`. Add
-entries to `src/_data/life-in-weeks.yml` and they appear as labelled boxes.
 
 ## The CV page
 

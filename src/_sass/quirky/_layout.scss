@@ -228,45 +228,6 @@ hr {
   width: 100%;
 }
 
-// ----------------------------------------------------------------------------
-// Pages without the nav column (life in weeks). A breadcrumb replaces the nav,
-// so there is still a way back to the stream.
-//
-// Same max-width, margins and padding as <main>, so the content starts on the
-// same left edge and ends on the same right edge as every other page. The nav
-// column is what is dropped here, not the measure - a page that ran to the
-// window edge would be the only one on the site that did.
-// ----------------------------------------------------------------------------
-.quirky-wide {
-  max-width: $measure;
-  margin: 2rem auto;
-  padding: 1rem;
-}
-
-.quirky-wide-header {
-  margin-bottom: 1rem;
-
-  .header-title {
-    font-size: 1.875rem;
-    margin: 0 0 0.5rem 0;
-    font-weight: $weight-normal;
-
-    a {
-      text-decoration: none;
-      &:hover { text-decoration: underline; }
-    }
-  }
-
-  .header-title-sep {
-    opacity: 0.5;
-    padding: 0 0.15rem;
-  }
-
-  .header-title-page {
-    font-weight: $weight-light;
-  }
-}
-
 // The rule that used to sit above this is gone, and with it the 3rem its own
 // margins contributed. The gap is kept here instead, so removing the line did
 // not also pull the footer up against the end of the page.

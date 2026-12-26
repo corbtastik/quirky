@@ -12,8 +12,6 @@
   url: /
 - label: Tags
   url: /tags/
-- label: My Life in Weeks
-  url: /life-in-weeks/
 - label: Curriculum Vitae
   url: /cv/
 - label: GitHub

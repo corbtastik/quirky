@@ -3,8 +3,8 @@
 //
 // Nothing here picks a colour. Every rule points at one of the custom
 // properties brand.css expands out of the selected theme, which is what lets
-// the palette picker repaint the whole site at runtime - the week grid
-// included - without any of these rules knowing which theme is on.
+// the palette picker repaint the whole site at runtime without any of these
+// rules knowing which theme is on.
 //
 // The token set comes from assets/ext/js/theme-vars.js:
 //   --primary-color / --on-primary-color              page, body text
@@ -69,7 +69,6 @@
   .repo-pushed,
   .repo-stat,
   .repo-flag,
-  .weeks-legend,
   .search-no-results,
   figcaption,
   .post-list .post-description {
@@ -189,71 +188,6 @@
     }
   }
 
-  // Life in weeks. The three marks are deliberately different weights: a wash
-  // for the 1,500 weeks of employment, a solid accent for the 54 birthdays,
-  // and a filled label for the dozen weeks a job began.
-  .week.week-work {
-    background-color: var(--secondary-container-color);
-    background-color: var(--wk-work);
-  }
-
-  .week.week-job {
-    background-color: var(--secondary-color);
-    color: var(--on-secondary-color);
-  }
-
-  // Schooling is the third channel, in body ink rather than a brand colour so
-  // it reads apart from the violet of work and the crimson of a birthday.
-  //
-  // Named here because three of them are needed: 267 weeks are school AND
-  // work, and those cannot simply take the school colour - that would punch a
-  // nine-year hole in the employment band during exactly the years both were
-  // true. They get a fill of their own instead.
-  --wk-work: color-mix(in srgb, var(--secondary-color) 22%, var(--primary-color));
-  --wk-school: color-mix(in srgb, var(--on-primary-color) 20%, var(--primary-color));
-  --wk-both: color-mix(in srgb, var(--secondary-color) 26%,
-             color-mix(in srgb, var(--on-primary-color) 30%, var(--primary-color)));
-
-  .week.week-school {
-    background-color: var(--secondary-container-color);
-    background-color: var(--wk-school);
-  }
-
-  // Listed after the two single-state rules so it wins the tie on source
-  // order; all three are (0,3,0).
-  .week.week-work.week-school {
-    background-color: var(--wk-both);
-  }
-
-  .week.week-school-start {
-    background-color: var(--on-primary-color);
-    color: var(--primary-color);
-  }
-
-  .weeks-legend-school i {
-    background-color: var(--wk-school);
-  }
-
-  .weeks-legend-both i {
-    background-color: var(--wk-both);
-  }
-
-  .week.week-birthday:not(.week-event):not(.week-job) {
-    background-color: var(--tertiary-color);
-  }
-
-  .weeks-legend-work i {
-    background-color: var(--wk-work);
-  }
-
-  .weeks-legend-job i {
-    background-color: var(--secondary-color);
-  }
-
-  .weeks-legend-birthday i {
-    background-color: var(--tertiary-color);
-  }
-
   // ------------------------------------------------------------------
   // Page titles
   //
@@ -267,9 +201,7 @@
   // h1 only. h2 to h6 keep --secondary-color, so a page reads title, then
   // headings, then prose.
   // ------------------------------------------------------------------
-  main[role="main"] section h1,
-  .quirky-wide-header .header-title,
-  .quirky-wide-header .header-title a {
+  main[role="main"] section h1 {
     color: var(--title-color);
   }
 
@@ -459,15 +391,6 @@
   hr {
     background-color: var(--secondary-container-color);
     border: 0;
-  }
-
-  // The breadcrumb on a full-bleed page.
-  .quirky-wide-header .header-title {
-    color: var(--secondary-color);
-
-    a {
-      color: var(--secondary-color);
-    }
   }
 
   blockquote {

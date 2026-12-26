@@ -1,19 +1,19 @@
 {
   "user": "corbtastik",
-  "fetchedAt": "2026-12-26T16:03:04.331Z",
+  "fetchedAt": "2026-12-26T19:03:13.140Z",
   "repos": [
     {
       "name": "quirky",
       "url": "https://github.com/corbtastik/quirky",
       "description": "My soon to be new personal blog - quirky",
-      "language": "SCSS",
+      "language": "JavaScript",
       "stars": 0,
       "forks": 0,
       "topics": [],
       "homepage": "",
       "isFork": false,
       "isArchived": false,
-      "pushed": "2026-12-26T15:03:09Z"
+      "pushed": "2026-12-26T16:06:27Z"
     },
     {
       "name": "aistor-demo",

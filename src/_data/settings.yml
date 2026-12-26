@@ -69,10 +69,3 @@ stream:
   # Keep it high so the whole stream stays on a single scroll.
   perPage: 500
 
-# -----------------------------------------------------------------------------
-# Life in weeks. One box per week lived, from `born` to `born + years`.
-# -----------------------------------------------------------------------------
-weeks:
-  # Day of month is a placeholder - September 1973 was all that was given.
-  born: 1973-09-01
-  years: 90
