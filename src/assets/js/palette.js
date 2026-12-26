@@ -12,6 +12,11 @@
  * The variable set comes from QuirkyThemeVars - the same mapping the build uses
  * - so a pick is a complete swap, not an approximation.
  *
+ * A post may name its own theme (window.QuirkyPostTheme, set from the
+ * post's front matter). It is painted but never stored, so the reader's own
+ * pick returns on the next page. A note under the byline switches between
+ * the two, and a reader who turns post colors off has that remembered.
+ *
  * Boot runs at once, in <head>, to apply the stored palette before first
  * paint. The menu is built on domReady, from the same data, so no template
  * has to know the theme list.
@@ -23,6 +28,7 @@
     // and this menu are two faces of one choice; one key keeps them agreeing
     // instead of each remembering a different theme.
     var STORAGE_KEY = 'quirky-theme';
+    var POST_COLORS_KEY = 'quirky-post-colors';   // 'off' when declined
 
     var themesById = window.QuirkyThemeVars && window.QuirkyPalettes
         ? window.QuirkyThemeVars.byId(window.QuirkyPalettes)
@@ -32,27 +38,39 @@
 
     // Private-mode browsers throw on localStorage. A picker that forgets is
     // better than a page that dies in <head>.
-    function read() {
-        try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+    function get(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
     }
-    function store(id) {
+    function put(key, value) {
         try {
-            if (id) localStorage.setItem(STORAGE_KEY, id);
-            else localStorage.removeItem(STORAGE_KEY);
+            if (value) localStorage.setItem(key, value);
+            else localStorage.removeItem(key);
         } catch (e) {}
     }
+    function read() { return get(STORAGE_KEY); }
+    function store(id) { put(STORAGE_KEY, id); }
+
+    // The post's own theme, if it names one we know, and whether it is the
+    // one on screen right now.
+    var postTheme = themesById[window.QuirkyPostTheme] ? window.QuirkyPostTheme : null;
+    var postActive = Boolean(postTheme) && get(POST_COLORS_KEY) !== 'off';
+
+    /** The theme on screen: the post's while it is active, else the reader's. */
+    function current() { return postActive ? postTheme : read(); }
 
     /** The mode currently rendered, per the attribute theme.js sets in <head>. */
     function currentMode() {
         return document.documentElement.getAttribute('dark') !== null ? 'dark' : 'light';
     }
 
-    function applyTheme(id) {
+    /** Paint a theme without storing it. */
+    function paint(id) {
         var theme = themesById[id];
         if (!theme) return false;
 
         var mode = currentMode();
         var root = document.documentElement;
+        unpaint();
 
         // One theme supplies both the site colors and the syntax colors here.
         // The build keeps them separate so a site can mix two themes.
@@ -62,24 +80,65 @@
             root.style.setProperty('--' + pair[0], pair[1]);
             return pair[0];
         });
-
-        store(id);
         return true;
     }
 
     /** Drop the overrides, revealing the theme compiled into brand.css. */
-    function clearTheme() {
+    function unpaint() {
         var root = document.documentElement;
         applied.forEach(function(name) { root.style.removeProperty('--' + name); });
         applied = [];
+    }
+
+    /** The reader's pick: painted and stored. It also sets a post's colors aside. */
+    function applyTheme(id) {
+        if (!paint(id)) return false;
+        store(id);
+        setPostActive(false, false);
+        return true;
+    }
+
+    function clearTheme() {
+        unpaint();
         store(null);
+        setPostActive(false, false);
+    }
+
+    /** Paint whatever should be on screen now. */
+    function repaint() {
+        var id = current();
+        if (!id || !paint(id)) unpaint();
+    }
+
+    // ------------------------------------------------------------------
+    // The post's own colors
+    // ------------------------------------------------------------------
+    function setPostActive(on, remember) {
+        if (!postTheme) return;
+        postActive = on;
+        if (remember) put(POST_COLORS_KEY, on ? null : 'off');
+        repaint();
+        renderPostNote();
+        document.dispatchEvent(new CustomEvent('quirky:palettechange'));
+    }
+
+    function renderPostNote() {
+        var note = document.querySelector('.post-theme-note');
+        if (!note || !postTheme) return;
+        var name = themesById[postTheme].name;
+        note.querySelector('.post-theme-text').textContent = postActive
+            ? 'Reading in ' + name + ' colors.'
+            : 'This post has its own colors, ' + name + '.';
+        note.querySelector('.post-theme-toggle').textContent = postActive
+            ? 'Use my theme'
+            : 'Use ' + name + ' colors';
+        note.hidden = false;
     }
 
     // ------------------------------------------------------------------
     // Boot - before first paint, so there is no flash of the site theme
     // ------------------------------------------------------------------
-    var saved = read();
-    if (saved) applyTheme(saved);
+    repaint();
 
     // ------------------------------------------------------------------
     // Menu
@@ -114,7 +173,7 @@
     }
 
     function markActive(menu) {
-        var active = read() || '';
+        var active = current() || '';
         menu.querySelectorAll('[data-palette]').forEach(function(option) {
             option.setAttribute('aria-pressed',
                 option.dataset.palette === active ? 'true' : 'false');
@@ -128,7 +187,16 @@
         var toggle = document.getElementById('palette-toggle');
         var menu = document.getElementById('palette-menu');
         var picker = document.getElementById('theme-picker');
+        var postToggle = document.querySelector('.post-theme-toggle');
+        if (postToggle) {
+            renderPostNote();
+            postToggle.addEventListener('click', function() { setPostActive(!postActive, true); });
+        }
         if (!toggle || !menu) return;
+
+        document.addEventListener('quirky:palettechange', function() {
+            if (built) markActive(menu);
+        });
 
         // No theme data means no menu. Better an absent icon than one that
         // opens an empty list.
@@ -206,8 +274,7 @@
         // Light/dark is the other axis - repaint the chosen palette for the
         // new mode, and restyle the swatches to preview it there too.
         document.addEventListener('quirky:themechange', function() {
-            var id = read();
-            if (id) applyTheme(id);
+            repaint();
             if (built) renderMenu(menu);
         });
 
@@ -225,5 +292,5 @@
 
     QuirkyUtils.domReady(init);
 
-    window.QuirkyPalette = { apply: applyTheme, clear: clearTheme, current: read };
+    window.QuirkyPalette = { apply: applyTheme, clear: clearTheme, current: current };
 })();

@@ -4,6 +4,7 @@ date: 2026-12-24
 tags: ["baseball", "texas-rangers", "ballparks", "arlington", "texas"]
 description: "The Rangers’ first home in Texas, from the Dallas–Fort Worth Spurs to the last out in 1993."
 subtitle: "The Rangers’ first home in Texas."
+theme: texas-rangers
 hero:
   src: "https://upload.wikimedia.org/wikipedia/commons/5/53/Arlington_Stadium_1988.jpg"
   alt: "Arlington Stadium before a White Sox game, June 24, 1988."

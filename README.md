@@ -68,6 +68,12 @@ The palette icon in the corner lets a reader try any of the other 107 themes,
 and the choice sticks. Light or dark and the chosen palette both apply before
 the first paint, so the compiled-in theme never flashes.
 
+A post can wear its own colors. Add `theme: <id>` to its front matter, for
+example `theme: texas-rangers`. The post opens in that theme, with a note
+under the byline that switches to the reader's own. The reader's pick is never
+overwritten, so the next page is back in it, and a reader who turns post
+colors off has that remembered.
+
 Site colours are bound in `src/_sass/quirky/_theme.scss`. That file points
 only at theme tokens. It is what lets the palette picker repaint everything at
 once.

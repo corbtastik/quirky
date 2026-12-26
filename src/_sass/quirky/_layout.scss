@@ -349,3 +349,37 @@ section.post .post-hero {
     .post-hero-text { padding: 1rem; }
   }
 }
+
+// The note under the byline of a post that wears its own colors. Quiet, like
+// the byline itself, with a text button to switch back to the reader's theme.
+// palette.js fills it in and unhides it; without script it never shows.
+section.post .post-theme-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin: -0.5rem 0 1.25rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--quiet-color);
+
+  .material-icons {
+    font-size: 1.1rem;
+    color: var(--tertiary-color);
+  }
+
+  .post-theme-toggle {
+    padding: 0.1rem 0.6rem;
+    font: inherit;
+    color: var(--link-color);
+    background: transparent;
+    border: 1px solid var(--secondary-container-color);
+    border-radius: 999px;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--link-color);
+    }
+  }
+}

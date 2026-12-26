@@ -55,4 +55,10 @@ navActive: /
     </span>
     {%- endif %}
 </div>
+{#- Filled in and shown by palette.js; without script it stays hidden. -#}
+{% if theme %}<p class="post-theme-note" hidden>
+    <span class="material-icons" aria-hidden="true">palette</span>
+    <span class="post-theme-text"></span>
+    <button type="button" class="post-theme-toggle"></button>
+</p>{% endif %}
 {{ content | safe }}

@@ -36,6 +36,10 @@
     <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
     <script>window.QuirkyPalettes = {{ themes | dump | safe }};</script>
     <script src="{{ '/assets/ext/js/theme-vars.js' | relative_url }}"></script>
+    {#- A post can wear its own colors: `theme: <id>` in its front matter.
+        palette.js paints it before first paint, without storing it, so the
+        reader's own pick is back on the next page. -#}
+    {% if theme %}<script>window.QuirkyPostTheme = {{ theme | dump | safe }};</script>{% endif %}
     <script src="{{ '/assets/js/palette.js' | relative_url }}"></script>
 
     {% include "components/styles.njk" %}
