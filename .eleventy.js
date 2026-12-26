@@ -297,6 +297,19 @@ module.exports = function(eleventyConfig) {
   // header of that file for the two blocks of it this site does not use.
   // -------------------------------------------------------------------------
 
+  // Text bound for an HTML attribute. A description with a straight double
+  // quote in it would otherwise end alt="..." early and spill into the tag.
+  const attr = str => String(str ?? "")
+    .replace(/&/g, "&amp;").replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  // A link that opens in a new tab. html is the link's content, as HTML;
+  // attrs adds attributes such as class or aria-label, escaped.
+  const newTabLink = (href, html, attrs = {}) => {
+    const extra = Object.entries(attrs).map(([k, v]) => ` ${k}="${attr(v)}"`).join("");
+    return `<a${extra} href="${attr(href)}" target="_blank" rel="noopener noreferrer">${html}</a>`;
+  };
+
   // Shared by the lightbox and the image grid: both are a column of
   // thumbnails plus an expanded view, differing only in chrome.
   function galleryHtml(type, name, images, columns) {
@@ -320,7 +333,7 @@ module.exports = function(eleventyConfig) {
         const img = images[idx];
         if (img) {
           const cls = type === "lb" ? "lb-square lb-hover-shadow" : "image square";
-          grid += `<img class="${cls}" data-gallery="${name}" data-gallery-type="${prefix}" data-action="open" data-index="${idx}" alt="${img.description || ""}" src="${img.src}">`;
+          grid += `<img class="${cls}" data-gallery="${name}" data-gallery-type="${prefix}" data-action="open" data-index="${idx}" alt="${attr(img.description)}" src="${img.src}">`;
         }
       }
       grid += `</div>`;
@@ -333,7 +346,7 @@ module.exports = function(eleventyConfig) {
         <span class="lb-close" data-gallery="${name}" data-gallery-type="lb" data-action="close">&times;</span>
         <div class="lb-container is-mobile"><div class="lb-modal-content">`;
       images.forEach(img => {
-        grid += `<div class="lb-slides"><img class="lb-item center" alt="${img.description || ""}" src="${img.src}"></div>`;
+        grid += `<div class="lb-slides"><img class="lb-item center" alt="${attr(img.description)}" src="${img.src}"></div>`;
       });
       grid += `<a class="lb-nav lb-prev" data-gallery="${name}" data-gallery-type="lb" data-action="prev">&#10094;</a>
         <a class="lb-nav lb-next" data-gallery="${name}" data-gallery-type="lb" data-action="next">&#10095;</a>
@@ -341,7 +354,7 @@ module.exports = function(eleventyConfig) {
     } else {
       grid += `<div id="ig-target-${name}" class="no-display"><div class="ig-modal-content"><div class="ig-slides">`;
       images.forEach((img, i) => {
-        grid += `<img id="${name}-image-${i}" class="image square" data-gallery="${name}" data-gallery-type="ig" data-action="close" alt="${img.description || ""}" src="${img.src}">
+        grid += `<img id="${name}-image-${i}" class="image square" data-gallery="${name}" data-gallery-type="ig" data-action="close" alt="${attr(img.description)}" src="${img.src}">
           <div id="${name}-caption-${i}" class="quirky-caption"><p>${img.description || ""}</p></div>`;
       });
       grid += `</div>
@@ -401,7 +414,7 @@ module.exports = function(eleventyConfig) {
       const label = `${s.year}: ${rec(s)}, ${sign(d)}`;
       const ly = d >= 0 ? y(d) - 8 : y(d) + 16;
       const pinned = i === best || i === worst;
-      bars += `<g class="wl-season ${d > 0 ? "is-win" : "is-loss"}${pinned ? " is-pinned" : ""}" tabindex="0" role="img" aria-label="${label}">`
+      bars += `<g class="wl-season ${d > 0 ? "is-win" : "is-loss"}${pinned ? " is-pinned" : ""}" tabindex="0" role="img" aria-label="${attr(label)}">`
         + `<title>${label}</title>`
         + `<rect class="wl-hit" x="${r1(left + i * step)}" y="${top}" width="${r1(step)}" height="${plotH}"/>`
         + `<path class="wl-bar" d="${bar(x, d)}"/>`
@@ -425,8 +438,8 @@ module.exports = function(eleventyConfig) {
 <div class="wl-stat"><span class="wl-stat-value">${winning} of ${seasons.length}</span><span class="wl-stat-label">Winning seasons</span></div>
 </div>
 <div class="wl-legend" aria-hidden="true"><span><i class="wl-key is-win"></i>Winning season</span><span><i class="wl-key is-loss"></i>Losing season</span></div>
-<svg class="wl-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="${title}: games over or under .500 by season">${grid}${bars}${years}</svg>
-<figcaption>Games over or under .500, by season. All games, home and road. Data: <a href="https://www.baseball-reference.com/teams/TEX/" target="_blank" rel="noopener noreferrer">Baseball-Reference</a>.</figcaption>
+<svg class="wl-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="${attr(title)}: games over or under .500 by season">${grid}${bars}${years}</svg>
+<figcaption>Games over or under .500, by season. All games, home and road. Data: ${newTabLink("https://www.baseball-reference.com/teams/TEX/", "Baseball-Reference")}.</figcaption>
 <div class="wl-table">
 <div class="table-scroll"><table><thead><tr><th>Season</th><th>W</th><th>L</th><th>Pct.</th><th>vs .500</th></tr></thead><tbody>${rows}</tbody>
 <tfoot><tr><td>Total</td><td>${fmt(tw)}</td><td>${fmt(tl)}</td><td>${pctOf(tw, tl)}</td><td>${sign(tw - tl)}</td></tr></tfoot></table></div>
@@ -445,9 +458,8 @@ module.exports = function(eleventyConfig) {
   // youtube-nocookie.com sets no cookies until the reader presses play.
   eleventyConfig.addShortcode("video", function(idOrUrl, title = "", caption = "") {
     const id = String(idOrUrl).match(/(?:embed\/|youtu\.be\/|[?&]v=)([\w-]{11})/)?.[1] || idOrUrl;
-    const safeTitle = String(title).replace(/"/g, "&quot;");
     const cap = caption ? `<figcaption>${caption}</figcaption>` : "";
-    return `<figure class="video-embed"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${safeTitle}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>${cap}</figure>`;
+    return `<figure class="video-embed"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${attr(title)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>${cap}</figure>`;
   });
 
   // The six layout buttons draw the page in miniature: this rail as a column
@@ -536,7 +548,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addShortcode("bbref", function(id, name, kind = "players") {
     const safe = String(id).replace(/'/g, "%27");
     const path = kind === "players" ? `players/${safe[0]}/${safe}` : `${kind}/${safe}`;
-    return `<a href="https://www.baseball-reference.com/${path}.shtml" target="_blank" rel="noopener noreferrer">${name}</a>`;
+    return newTabLink(`https://www.baseball-reference.com/${path}.shtml`, name);
   });
 
   // A captioned image, resolved from _data/images.yml by name when given one.
@@ -560,11 +572,11 @@ module.exports = function(eleventyConfig) {
     const play = Boolean(img?.play || params.play);
     const cls = params.classes || "";
 
-    let tag = `<img class="image ${cls}${href ? " no-zoom" : ""}" alt="${desc}" src="${src}">`;
+    let tag = `<img class="image ${cls}${href ? " no-zoom" : ""}" alt="${attr(desc)}" src="${attr(src)}">`;
     if (href) {
       const label = `${desc} (opens in a new tab)`;
       const button = play ? `<span class="image-play material-icons" aria-hidden="true">play_circle_filled</span>` : "";
-      tag = `<a class="image-link" href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label}">${tag}${button}</a>`;
+      tag = newTabLink(href, tag + button, { class: "image-link", "aria-label": label });
     }
 
     if (desc) {
