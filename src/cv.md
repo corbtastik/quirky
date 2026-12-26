@@ -211,6 +211,19 @@ products, in Java, C, and LabVIEW.
 
 ## Certification
 
+**MinIO Accredited AIStor Table Sharing Specialist**, MinIO. November 2026,
+valid to November 2028.
+
+**Claude Academy: Claude 101**, Anthropic. September 2026.
+
+**Claude Academy: AI Capabilities and Limitations**, Anthropic. September 2026.
+
+**Claude Academy: AI Fluency: Framework and Foundations**, Anthropic.
+September 2026.
+
+**Applied Generative AI for Digital Transformation**, MIT Professional
+Education. April 2026.
+
 **Certified Kubernetes Application Developer**, CNCF. Held October 2019 to
 October 2021.
 
