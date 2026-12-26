@@ -368,6 +368,84 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addShortcode("toc", (header = "h2", text = "Table of Contents") =>
     `<${header} id="table-of-contents" class="no-toc">${text}</${header}><div id="toc"></div>`);
 
+  // A season-by-season win-loss chart: one bar per season, up for games
+  // over .500, down for games under. The bars take the reader's theme colors.
+  // Hover or focus a season to see its record. A table follows the chart.
+  //
+  //   {% winLossChart rangersArlington, "Texas Rangers, 1972-1993" %}
+  //
+  // seasons is a list of { year, w, l }.
+  eleventyConfig.addShortcode("winLossChart", function(seasons, title = "") {
+    const W = 720, H = 320, left = 44, right = 12, top = 30, bottom = 36;
+    const diffs = seasons.map(s => s.w - s.l);
+    const hi = Math.ceil((Math.max(0, ...diffs) + 4) / 10) * 10;
+    const lo = Math.floor((Math.min(0, ...diffs) - 2) / 10) * 10;
+    const plotH = H - top - bottom;
+    const y = v => top + (hi - v) / (hi - lo) * plotH;
+    const step = (W - left - right) / seasons.length;
+    const barW = Math.min(22, step - 6);
+    const best = diffs.indexOf(Math.max(...diffs));
+    const worst = diffs.indexOf(Math.min(...diffs));
+    const rec = s => `${s.w}–${s.l}`;
+    const sign = d => d > 0 ? `+${d}` : d < 0 ? `−${-d}` : "even";
+    const r1 = n => Math.round(n * 10) / 10;
+    const pctOf = (w, l) => (w / (w + l)).toFixed(3).replace(/^0/, "");
+
+    // A bar rounded 4px on its data end and square on the baseline.
+    const bar = (x, d) => {
+      if (d === 0) return "";
+      const y0 = y(0), y1 = y(d), r = Math.min(4, Math.abs(y1 - y0), barW / 2);
+      const k = d > 0 ? r : -r;
+      return `M${r1(x)} ${r1(y0)}V${r1(y1 + k)}Q${r1(x)} ${r1(y1)} ${r1(x + r)} ${r1(y1)}`
+        + `H${r1(x + barW - r)}Q${r1(x + barW)} ${r1(y1)} ${r1(x + barW)} ${r1(y1 + k)}V${r1(y0)}Z`;
+    };
+
+    let grid = "";
+    for (let v = lo; v <= hi; v += 10) {
+      if (v % 20 !== 0) continue;
+      grid += `<line class="wl-grid${v === 0 ? " wl-zero" : ""}" x1="${left}" x2="${W - right}" y1="${r1(y(v))}" y2="${r1(y(v))}"/>`;
+      grid += `<text class="wl-axis" x="${left - 8}" y="${r1(y(v) + 4)}" text-anchor="end">${v === 0 ? ".500" : sign(v)}</text>`;
+    }
+
+    let bars = "", years = "";
+    seasons.forEach((s, i) => {
+      const d = diffs[i], x = left + i * step + (step - barW) / 2, cx = r1(x + barW / 2);
+      const label = `${s.year}: ${rec(s)}, ${sign(d)}`;
+      const ly = d >= 0 ? y(d) - 8 : y(d) + 16;
+      const pinned = i === best || i === worst;
+      bars += `<g class="wl-season ${d > 0 ? "is-win" : "is-loss"}${pinned ? " is-pinned" : ""}" tabindex="0" role="img" aria-label="${label}">`
+        + `<title>${label}</title>`
+        + `<rect class="wl-hit" x="${r1(left + i * step)}" y="${top}" width="${r1(step)}" height="${plotH}"/>`
+        + `<path class="wl-bar" d="${bar(x, d)}"/>`
+        + `<text class="wl-value" x="${cx}" y="${r1(ly)}" text-anchor="middle">${rec(s)}</text>`
+        + `</g>`;
+      if (i === 0 || i === seasons.length - 1 || (s.year % 5 === 2 && i < seasons.length - 3)) {
+        years += `<text class="wl-axis" x="${cx}" y="${H - bottom + 22}" text-anchor="middle">${s.year}</text>`;
+      }
+    });
+
+    const tw = seasons.reduce((a, s) => a + s.w, 0), tl = seasons.reduce((a, s) => a + s.l, 0);
+    const winning = diffs.filter(d => d > 0).length;
+    const fmt = n => n.toLocaleString("en-US");
+    const rows = seasons.map((s, i) =>
+      `<tr><td>${s.year}</td><td>${s.w}</td><td>${s.l}</td><td>${pctOf(s.w, s.l)}</td><td>${sign(diffs[i])}</td></tr>`).join("");
+
+    return `<figure class="wl-chart">
+<div class="wl-stats">
+<div class="wl-stat"><span class="wl-stat-value">${fmt(tw)}–${fmt(tl)}</span><span class="wl-stat-label">Record</span></div>
+<div class="wl-stat"><span class="wl-stat-value">${pctOf(tw, tl)}</span><span class="wl-stat-label">Win pct.</span></div>
+<div class="wl-stat"><span class="wl-stat-value">${winning} of ${seasons.length}</span><span class="wl-stat-label">Winning seasons</span></div>
+</div>
+<div class="wl-legend" aria-hidden="true"><span><i class="wl-key is-win"></i>Winning season</span><span><i class="wl-key is-loss"></i>Losing season</span></div>
+<svg class="wl-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="${title}: games over or under .500 by season">${grid}${bars}${years}</svg>
+<figcaption>Games over or under .500, by season. All games, home and road. Data: <a href="https://www.baseball-reference.com/teams/TEX/" target="_blank" rel="noopener noreferrer">Baseball-Reference</a>.</figcaption>
+<details class="wl-table"><summary>Season-by-season table</summary>
+<div class="table-scroll"><table><thead><tr><th>Season</th><th>W</th><th>L</th><th>Pct.</th><th>vs .500</th></tr></thead><tbody>${rows}</tbody>
+<tfoot><tr><td>Total</td><td>${fmt(tw)}</td><td>${fmt(tl)}</td><td>${pctOf(tw, tl)}</td><td>${sign(tw - tl)}</td></tr></tfoot></table></div>
+</details>
+</figure>`;
+  });
+
   // A responsive 16:9 YouTube embed with an optional caption (HTML).
   //
   //   {% youtube "VIZB9O24BEE", "Robin Ventura, Nolan Ryan duke it out" %}

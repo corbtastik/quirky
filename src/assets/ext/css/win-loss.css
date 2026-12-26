@@ -1,0 +1,131 @@
+/* The winLossChart shortcode. Colors come from the active theme:
+   winning bars use the theme accent, losing bars its muted comment ink.
+   Bar direction carries the same meaning, so color is never the only cue. */
+
+.wl-chart {
+  margin: 1.5rem 0;
+}
+
+.wl-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin-bottom: 1rem;
+}
+
+.wl-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.wl-stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--on-primary-color);
+}
+
+.wl-stat-label {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.wl-legend {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.8rem;
+  margin-bottom: 0.25rem;
+}
+
+.wl-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.wl-key {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+}
+
+.wl-key.is-win { background: var(--tertiary-color); }
+.wl-key.is-loss { background: var(--syntax-comment); }
+
+.wl-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.wl-grid {
+  stroke: var(--secondary-container-color);
+  stroke-width: 1;
+}
+
+.wl-zero {
+  stroke: var(--on-primary-color);
+  opacity: 0.6;
+}
+
+.wl-axis {
+  fill: var(--on-primary-color);
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.wl-hit {
+  fill: transparent;
+}
+
+.wl-season.is-win .wl-bar { fill: var(--tertiary-color); }
+.wl-season.is-loss .wl-bar { fill: var(--syntax-comment); }
+
+.wl-bar {
+  transition: opacity 0.15s ease;
+}
+
+.wl-value {
+  fill: var(--on-primary-color);
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The best and worst seasons keep their labels; the rest show on hover. */
+.wl-season.is-pinned .wl-value { opacity: 1; }
+
+.wl-season { outline: none; cursor: default; }
+
+.wl-svg:hover .wl-season .wl-bar,
+.wl-svg:focus-within .wl-season .wl-bar { opacity: 0.45; }
+
+.wl-svg .wl-season:hover .wl-bar,
+.wl-svg .wl-season:focus .wl-bar { opacity: 1; }
+
+.wl-svg:hover .wl-season.is-pinned .wl-value,
+.wl-svg:focus-within .wl-season.is-pinned .wl-value { opacity: 0; }
+
+.wl-svg .wl-season:hover .wl-value,
+.wl-svg .wl-season:focus .wl-value { opacity: 1; }
+
+.wl-season:focus-visible .wl-hit {
+  stroke: var(--link-color);
+  stroke-width: 2;
+}
+
+.wl-table {
+  margin-top: 0.75rem;
+}
+
+.wl-table summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wl-bar { transition: none; }
+}

@@ -4,8 +4,14 @@ date: 2026-12-24
 tags: ["baseball", "texas-rangers", "ballparks", "arlington", "texas"]
 description: "The Rangers’ first home in Texas, from the Dallas–Fort Worth Spurs to the last out in 1993."
 subtitle: "The Rangers’ first home in Texas."
+hero:
+  src: "https://upload.wikimedia.org/wikipedia/commons/5/53/Arlington_Stadium_1988.jpg"
+  alt: "Arlington Stadium before a White Sox game, June 24, 1988."
+  credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Arlington_Stadium_1988.jpg" target="_blank" rel="noopener noreferrer">Jerry Reuss</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>'
+  position: "center 45%"
 ext_css:
   - texas-scoreboard
+  - win-loss
 ext_js:
   - texas-scoreboard
 may_1977_images:
@@ -51,8 +57,6 @@ stadium_images:
 {% image { src: "/assets/images/arlington-stadium-scoreboard-drawing.jpg", description: "My Procreate drawing of the old Texas scoreboard. A’s at Rangers, B. Bell up, full count.", classes: "center" } %}
 
 The Rangers I grew up with played by Six Flags. Wide shots show how much of the park was bleachers. That’s a lot of aluminum for August in Texas.
-
-{% image { src: "https://upload.wikimedia.org/wikipedia/commons/5/53/Arlington_Stadium_1988.jpg", description: "Before a White Sox game, June 24, 1988.", credit: '<a href="https://commons.wikimedia.org/wiki/File:Arlington_Stadium_1988.jpg">Jerry Reuss</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>', classes: "center" } %}
 
 ## The Spurs
 
@@ -216,6 +220,14 @@ The Rangers never made the playoffs in 22 seasons there. After the last game, th
 The Rangers moved to The Ballpark in Arlington in 1994, and the old park came down.
 
 {% image { src: "https://upload.wikimedia.org/wikipedia/commons/e/e9/Arlington_Stadium_site_2012.JPG", description: "The old site in 2012, The Ballpark in Arlington beyond it.", credit: '<a href="https://commons.wikimedia.org/wiki/File:Arlington_Stadium_site_2012.JPG">Delaywaves</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>', classes: "center" } %}
+
+## The record
+
+The Rangers played 22 seasons at Arlington Stadium. They went 1,665–1,828, a .477 clip.
+
+They had 10 winning seasons. The best was 1977, at 94–68. The worst was 1973, at 57–105. A strike cut 1981 to 105 games.
+
+{% winLossChart rangersArlington, "Texas Rangers, 1972–1993" %}
 
 ## More from the old park
 

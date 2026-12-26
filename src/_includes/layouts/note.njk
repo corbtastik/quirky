@@ -10,7 +10,6 @@ navActive: /
   `permalink: false` with it, so they never reach this layout - they are
   links in the stream and nothing more.
 #}
-<h1 class="title">{{ title }}</h1>
 {#- Two different jobs, so two different fields.
 
     `subtitle` is the one line under the title here. `description` is the
@@ -18,7 +17,29 @@ navActive: /
     to say more. A note with no subtitle falls back to its description, which
     is what every note did before the two were split. -#}
 {%- set sub = subtitle if subtitle else description %}
+{#- An experiment: a note may set `hero` in its front matter to open with
+    a full-width photo, the title and subtitle set over its lower edge.
+
+      hero:
+        src: /assets/images/photo.jpg     (or a full URL)
+        alt: What the photo shows.
+        credit: Photographer, license     (HTML, shown in the corner)
+        position: center 60%              (optional, the crop focus)
+
+    A note with no hero keeps the plain title. -#}
+{%- if hero %}
+<header class="post-hero"{% if hero.position %} style="--hero-position: {{ hero.position }}"{% endif %}>
+    <img class="post-hero-image no-zoom" src="{{ hero.src }}" alt="{{ hero.alt }}" fetchpriority="high">
+    <div class="post-hero-text">
+        <h1 class="title">{{ title }}</h1>
+        {% if sub %}<h2 class="subtitle">{{ sub }}</h2>{% endif %}
+    </div>
+    {% if hero.credit %}<p class="post-hero-credit">{{ hero.credit | safe }}</p>{% endif %}
+</header>
+{%- else %}
+<h1 class="title">{{ title }}</h1>
 {% if sub %}<h2 class="subtitle">{{ sub }}</h2>{% endif %}
+{%- endif %}
 {#- The byline sits under the subtitle rather than after the content, so you
     know the date and the subject before you start reading instead of after.
     `topics` drops the "note" tag that put this file in the stream, leaving
