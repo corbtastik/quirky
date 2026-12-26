@@ -30,7 +30,6 @@ Files go in `src/assets/ext/js/`. Add them without the `.js` extension.
 ---
 
 ### XMLHttpRequest
-{:.no-toc}
 
 <button id="site-button-ajax" type="button">
     Site Info (AJAX)
@@ -39,7 +38,6 @@ Files go in `src/assets/ext/js/`. Add them without the `.js` extension.
 ---
 
 ### Fetch API
-{:.no-toc}
 
 <button id="site-button-fetch" type="button">
     Site Info (Fetch)

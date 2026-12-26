@@ -18,7 +18,6 @@ Code blocks with syntax highlighting. Click the header to copy.
 ---
 
 ### Bash
-{:.no-toc}
 
 {% code "Bash" %}
 ```bash
@@ -38,7 +37,6 @@ say_howdy $1
 ---
 
 ### C
-{:.no-toc}
 
 {% code "C" %}
 ```c
@@ -56,7 +54,6 @@ int main() {
 ---
 
 ### Go
-{:.no-toc}
 
 {% code "Go" %}
 ```go
@@ -79,7 +76,6 @@ func main() {
 ---
 
 ### Java
-{:.no-toc}
 
 {% code "Java" %}
 ```java
@@ -97,7 +93,6 @@ public class Howdy {
 ---
 
 ### JavaScript
-{:.no-toc}
 
 {% code "JavaScript" %}
 ```javascript
@@ -116,7 +111,6 @@ sayHowdy(process.argv[2]);
 ---
 
 ### Python
-{:.no-toc}
 
 {% code "Python" %}
 ```python
@@ -135,7 +129,6 @@ if __name__ == "__main__":
 ---
 
 ### Kotlin
-{:.no-toc}
 
 {% code "Kotlin" %}
 ```kotlin
@@ -151,7 +144,6 @@ fun main(args: Array<String>) {
 ---
 
 ### JSON
-{:.no-toc}
 
 {% code "JSON" %}
 ```json
@@ -165,7 +157,6 @@ fun main(args: Array<String>) {
 ---
 
 ### YAML
-{:.no-toc}
 
 {% code "YAML" %}
 ```yaml
@@ -181,7 +172,6 @@ features:
 ---
 
 ### HTML
-{:.no-toc}
 
 {% code "HTML" %}
 ```html
@@ -199,7 +189,6 @@ features:
 ---
 
 ### SQL
-{:.no-toc}
 
 {% code "SQL" %}
 ```sql

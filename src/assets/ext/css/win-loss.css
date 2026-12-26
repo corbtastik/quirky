@@ -121,11 +121,6 @@
   margin-top: 0.75rem;
 }
 
-.wl-table summary {
-  cursor: pointer;
-  font-size: 0.9rem;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .wl-bar { transition: none; }
 }

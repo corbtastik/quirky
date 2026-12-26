@@ -39,7 +39,6 @@ next and previous buttons, so a deck that uses it should autoplay.
 ---
 
 ### 16:9 Ratio
-{:.no-toc}
 
 {% code "Default ratio" %}
 {% raw %}
@@ -53,7 +52,6 @@ next and previous buttons, so a deck that uses it should autoplay.
 ---
 
 ### 4:3 Ratio
-{:.no-toc}
 
 {% code "4:3 ratio" %}
 {% raw %}
@@ -67,7 +65,6 @@ next and previous buttons, so a deck that uses it should autoplay.
 ---
 
 ### 1:1 Ratio
-{:.no-toc}
 
 {% code "1:1 ratio" %}
 {% raw %}

@@ -19,7 +19,6 @@ Creates a full-screen lightbox. 📸
 2. Use the `lightbox` shortcode.
 
 ### Default
-{:.no-toc}
 
 Uses `src/_data/lb-images.yml`:
 
@@ -33,7 +32,6 @@ Uses `src/_data/lb-images.yml`:
 {% lightbox %}
 
 ### Custom File
-{:.no-toc}
 
 Create a file in `src/_data/` with an `lb-` prefix:
 

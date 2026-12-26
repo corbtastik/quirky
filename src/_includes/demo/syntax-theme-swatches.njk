@@ -16,7 +16,7 @@
             </div>
 {%- endmacro %}
 <div class="quirky-syntax-theme-swatches">
-    <h4 class="no-toc">Background and Text</h4>
+    <h4>Background and Text</h4>
     <blockquote>
         <p><strong>Note</strong>: The container color is applied to the background of code blocks, and the text color to text/code not styled by a syntax token.</p>
     </blockquote>
@@ -36,7 +36,7 @@
             </div>
         </div>
     </div>
-    <h4 class="no-toc">Syntax Tokens</h4>
+    <h4>Syntax Tokens</h4>
     <blockquote>
         <p><strong>Tip</strong>: Click a pill to see the colors.</p>
     </blockquote>
@@ -47,7 +47,7 @@
     </div>
 {%- for tab in syntaxTokens.tabs %}
     <div id="{{ tab.id }}" class="quirky-tab-content">
-        <h5 class="no-toc">{{ tab.heading }}</h5>
+        <h5>{{ tab.heading }}</h5>
 {%- for row in tab.tokens | batch(2) %}
         <div class="columns">
             {{ swatch(row[0].class, row[0].label, row[0].abbr) }}

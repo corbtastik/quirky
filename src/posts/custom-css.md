@@ -29,7 +29,6 @@ Files go in `src/assets/ext/css/`. Add them without the `.css` extension.
 ---
 
 ### Rubik Cube
-{:.no-toc}
 
 Styled with `custom.css`:
 
@@ -52,6 +51,5 @@ Styled with `custom.css`:
 ---
 
 ### Fancy List
-{:.no-toc}
 
 {% include "demo/fancy-list.njk" %}

@@ -25,7 +25,6 @@ Click a pill to preview any theme. The site changes as you click. 🎭
 ---
 
 ### Custom Themes
-{:.no-toc}
 
 Create a custom theme in three steps:
 
@@ -34,7 +33,6 @@ Create a custom theme in three steps:
 3. Set `brand.theme` in `src/_data/settings.yml`.
 
 ### Color Variables
-{:.no-toc}
 
 Three main colors define a theme:
 
@@ -47,33 +45,27 @@ Pick these first. The other colors should complement them.
 > Set values for both **light** ☀️ and **dark** 🌙 modes.
 
 #### On Colors
-{:.no-toc}
 
 "On" colors sit on top of main colors. They need contrast for readability.
 
 #### Container Colors
-{:.no-toc}
 
 Container colors fill nested elements within primary or secondary sections.
 
 > There is no `tertiary-container-color`. Tertiary stands alone as an accent.
 
 #### Link Color
-{:.no-toc}
 
 Links get their own color. Pick something distinct and use it everywhere.
 
 ---
 
 ### Color Swatches
-{:.no-toc}
 
 #### Theme Colors
-{:.no-toc}
 
 {% include "demo/theme-swatches.njk" %}
 
 #### General Colors
-{:.no-toc}
 
 {% include "demo/general-color-swatches.njk" %}

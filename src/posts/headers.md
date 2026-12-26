@@ -15,16 +15,11 @@ permalink: /posts/headers/
 > Quirky keeps H1 for the site title.
 
 ## H2 Heading
-{:.no-toc}
 
 ### H3 Heading
-{:.no-toc}
 
 #### H4 Heading
-{:.no-toc}
 
 ##### H5 Heading
-{:.no-toc}
 
 ###### H6 Heading
-{:.no-toc}

@@ -20,7 +20,6 @@ Quirky has classes for common aspect ratios.
 ---
 
 ### Thumbnail
-{:.no-toc}
 
 128px square. Use the `thumbnail` class.
 
@@ -30,7 +29,6 @@ Quirky has classes for common aspect ratios.
 ---
 
 ### Square
-{:.no-toc}
 
 Classes: `is-16` through `is-640`.
 
@@ -40,7 +38,6 @@ Classes: `is-16` through `is-640`.
 ---
 
 ### Circle
-{:.no-toc}
 
 Classes: `is-circle-16` through `is-circle-640`.
 
@@ -50,7 +47,6 @@ Classes: `is-circle-16` through `is-circle-640`.
 ---
 
 ### 4:3 Ratio
-{:.no-toc}
 
 Classes: `is-100-by-75` through `is-640-by-480`.
 
@@ -60,7 +56,6 @@ Classes: `is-100-by-75` through `is-640-by-480`.
 ---
 
 ### 3:4 Ratio
-{:.no-toc}
 
 Classes: `is-75-by-100` through `is-480-by-640`.
 
@@ -70,7 +65,6 @@ Classes: `is-75-by-100` through `is-480-by-640`.
 ---
 
 ### 16:9 Ratio
-{:.no-toc}
 
 Classes: `is-112-by-63` through `is-640-by-360`.
 
@@ -80,7 +74,6 @@ Classes: `is-112-by-63` through `is-640-by-360`.
 ---
 
 ### 9:16 Ratio
-{:.no-toc}
 
 Classes: `is-63-by-112` through `is-360-by-640`.
 

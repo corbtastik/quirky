@@ -13,7 +13,6 @@ permalink: /posts/lists/
 ## Lists
 
 ### Unordered
-{:.no-toc}
 
 * Arlington Stadium
 * Rangers Ballpark
@@ -25,7 +24,6 @@ permalink: /posts/lists/
       * Boston Red Sox
 
 ### Ordered
-{:.no-toc}
 
 1. Babe Ruth
 2. Willie Mays

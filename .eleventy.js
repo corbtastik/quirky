@@ -427,10 +427,10 @@ module.exports = function(eleventyConfig) {
 <div class="wl-legend" aria-hidden="true"><span><i class="wl-key is-win"></i>Winning season</span><span><i class="wl-key is-loss"></i>Losing season</span></div>
 <svg class="wl-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="${title}: games over or under .500 by season">${grid}${bars}${years}</svg>
 <figcaption>Games over or under .500, by season. All games, home and road. Data: <a href="https://www.baseball-reference.com/teams/TEX/" target="_blank" rel="noopener noreferrer">Baseball-Reference</a>.</figcaption>
-<details class="wl-table"><summary>Season-by-season table</summary>
+<div class="wl-table">
 <div class="table-scroll"><table><thead><tr><th>Season</th><th>W</th><th>L</th><th>Pct.</th><th>vs .500</th></tr></thead><tbody>${rows}</tbody>
 <tfoot><tr><td>Total</td><td>${fmt(tw)}</td><td>${fmt(tl)}</td><td>${pctOf(tw, tl)}</td><td>${sign(tw - tl)}</td></tr></tfoot></table></div>
-</details>
+</div>
 </figure>`;
   });
 

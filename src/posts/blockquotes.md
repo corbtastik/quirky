@@ -13,19 +13,16 @@ permalink: /posts/blockquotes/
 ## Blockquotes
 
 ### Single
-{:.no-toc}
 
 > In the US and Canada, Major League Baseball teams split into the National League and American League. Each has three divisions. Playoffs decide the champion in the World Series.
 
 ### Multiple Paragraphs
-{:.no-toc}
 
 > Two teams play. Nine players each. They trade offense and defense.
 >
 > The field has foul lines at 45-degree angles from home plate. Inside is fair territory. Outside is foul.
 
 ### Nested
-{:.no-toc}
 
 > MLB rosters have 25 players with set roles:
 >
@@ -34,10 +31,8 @@ permalink: /posts/blockquotes/
 > Most leagues use the designated hitter rule.
 
 ### With Markdown
-{:.no-toc}
 
 > #### Embedded Content
-> {:.no-toc}
 > - Plain text
 > - **Bold**
 > - *Italic*

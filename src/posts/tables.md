@@ -15,7 +15,6 @@ permalink: /posts/tables/
 Click any column header to sort. Click again to reverse.
 
 ### Basic
-{:.no-toc}
 
 | Player       | BA   | HR  |
 |--------------|------|-----|
@@ -24,7 +23,6 @@ Click any column header to sort. Click again to reverse.
 | Mookie Wilson| .274 | 67  |
 
 ### Aligned
-{:.no-toc}
 
 | Left         | Center         | Right |
 |:-------------|:--------------:|------:|

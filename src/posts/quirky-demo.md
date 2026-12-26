@@ -26,7 +26,6 @@ Quirky builds single page sites. It suits writers, developers and photographers.
 > [go quirky](https://github.com/corbtastik/quirky)._
 
 ### Goals
-{:.no-toc}
 
 1. Live the single page life. 🎯
 2. Keep it simple. No bloat. ✨
@@ -71,7 +70,6 @@ Click a pill to preview any theme. The site changes as you click. 🎭
 ---
 
 ### Custom Themes
-{:.no-toc}
 
 Create a custom theme in three steps:
 
@@ -80,7 +78,6 @@ Create a custom theme in three steps:
 3. Set `brand.theme` in `src/_data/settings.yml`.
 
 ### Color Variables
-{:.no-toc}
 
 Three main colors define a theme:
 
@@ -93,19 +90,16 @@ Pick these first. The other colors should complement them.
 > Set values for both **light** ☀️ and **dark** 🌙 modes.
 
 #### On Colors
-{:.no-toc}
 
 "On" colors sit on top of main colors. They need contrast for readability.
 
 #### Container Colors
-{:.no-toc}
 
 Container colors fill nested elements within primary or secondary sections.
 
 > There is no `tertiary-container-color`. Tertiary stands alone as an accent.
 
 #### Link Color
-{:.no-toc}
 
 Links get their own color. Pick something distinct and use it everywhere.
 
@@ -113,15 +107,12 @@ Links get their own color. Pick something distinct and use it everywhere.
 ---
 
 ### Color Swatches
-{:.no-toc}
 
 #### Theme Colors
-{:.no-toc}
 
 {% include "demo/theme-swatches.njk" %}
 
 #### General Colors
-{:.no-toc}
 
 {% include "demo/general-color-swatches.njk" %}
 
@@ -143,7 +134,6 @@ Syntax themes map colors to code tokens like keywords, strings, and comments.
 ---
 
 ### Custom Syntax Theme
-{:.no-toc}
 
 1. Add an entry to a group in `src/_data/themes.json`.
 2. Set the `sh*` colors for **light** and **dark** modes.
@@ -163,7 +153,6 @@ brand:
 ---
 
 ### Syntax Swatches
-{:.no-toc}
 
 These swatches show the current syntax theme colors. Each shows the token name and CSS selector.
 
@@ -173,7 +162,6 @@ These swatches show the current syntax theme colors. Each shows the token name a
 ---
 
 ### Snippets
-{:.no-toc}
 
 > Click the header to copy code. 📋
 
@@ -224,19 +212,14 @@ Customize fonts in your theme file. See [Themes](#themes) for details.
 > Quirky keeps H1 for the site title.
 
 ## H2 Heading
-{:.no-toc}
 
 ### H3 Heading
-{:.no-toc}
 
 #### H4 Heading
-{:.no-toc}
 
 ##### H5 Heading
-{:.no-toc}
 
 ###### H6 Heading
-{:.no-toc}
 
 
 ---
@@ -251,19 +234,16 @@ Customize fonts in your theme file. See [Themes](#themes) for details.
 ## Blockquotes
 
 ### Single
-{:.no-toc}
 
 > In the US and Canada, Major League Baseball teams split into the National League and American League. Each has three divisions. Playoffs decide the champion in the World Series.
 
 ### Multiple Paragraphs
-{:.no-toc}
 
 > Two teams play. Nine players each. They trade offense and defense.
 >
 > The field has foul lines at 45-degree angles from home plate. Inside is fair territory. Outside is foul.
 
 ### Nested
-{:.no-toc}
 
 > MLB rosters have 25 players with set roles:
 >
@@ -272,10 +252,8 @@ Customize fonts in your theme file. See [Themes](#themes) for details.
 > Most leagues use the designated hitter rule.
 
 ### With Markdown
-{:.no-toc}
 
 > #### Embedded Content
-> {:.no-toc}
 > - Plain text
 > - **Bold**
 > - *Italic*
@@ -316,7 +294,6 @@ Customize fonts in your theme file. See [Themes](#themes) for details.
 ## Lists
 
 ### Unordered
-{:.no-toc}
 
 * Arlington Stadium
 * Rangers Ballpark
@@ -328,7 +305,6 @@ Customize fonts in your theme file. See [Themes](#themes) for details.
       * Boston Red Sox
 
 ### Ordered
-{:.no-toc}
 
 1. Babe Ruth
 2. Willie Mays
@@ -343,7 +319,6 @@ Customize fonts in your theme file. See [Themes](#themes) for details.
 Click any column header to sort. Click again to reverse.
 
 ### Basic
-{:.no-toc}
 
 | Player       | BA   | HR  |
 |--------------|------|-----|
@@ -352,7 +327,6 @@ Click any column header to sort. Click again to reverse.
 | Mookie Wilson| .274 | 67  |
 
 ### Aligned
-{:.no-toc}
 
 | Left         | Center         | Right |
 |:-------------|:--------------:|------:|
@@ -391,7 +365,6 @@ Quirky has classes for common aspect ratios.
 ---
 
 ### Thumbnail
-{:.no-toc}
 
 128px square. Use the `thumbnail` class.
 
@@ -401,7 +374,6 @@ Quirky has classes for common aspect ratios.
 ---
 
 ### Square
-{:.no-toc}
 
 Classes: `is-16` through `is-640`.
 
@@ -411,7 +383,6 @@ Classes: `is-16` through `is-640`.
 ---
 
 ### Circle
-{:.no-toc}
 
 Classes: `is-circle-16` through `is-circle-640`.
 
@@ -421,7 +392,6 @@ Classes: `is-circle-16` through `is-circle-640`.
 ---
 
 ### 4:3 Ratio
-{:.no-toc}
 
 Classes: `is-100-by-75` through `is-640-by-480`.
 
@@ -431,7 +401,6 @@ Classes: `is-100-by-75` through `is-640-by-480`.
 ---
 
 ### 3:4 Ratio
-{:.no-toc}
 
 Classes: `is-75-by-100` through `is-480-by-640`.
 
@@ -441,7 +410,6 @@ Classes: `is-75-by-100` through `is-480-by-640`.
 ---
 
 ### 16:9 Ratio
-{:.no-toc}
 
 Classes: `is-112-by-63` through `is-640-by-360`.
 
@@ -451,7 +419,6 @@ Classes: `is-112-by-63` through `is-640-by-360`.
 ---
 
 ### 9:16 Ratio
-{:.no-toc}
 
 Classes: `is-63-by-112` through `is-360-by-640`.
 
@@ -468,7 +435,6 @@ Shows images inline. Click to enlarge. Click again to shrink. 📷
 2. Use the `imageGrid` shortcode.
 
 ### Default
-{:.no-toc}
 
 Uses `src/_data/ig-images.yml`:
 
@@ -482,7 +448,6 @@ Uses `src/_data/ig-images.yml`:
 {% imageGrid %}
 
 ### Custom File
-{:.no-toc}
 
 Create a file in `src/_data/` with an `ig-` prefix:
 
@@ -506,7 +471,6 @@ Opens images in a modal. Navigate with arrows or `<` and `>` keys. 🔍
 2. Use the `lightbox` shortcode.
 
 ### Default
-{:.no-toc}
 
 Uses `src/_data/lb-images.yml`:
 
@@ -520,7 +484,6 @@ Uses `src/_data/lb-images.yml`:
 {% lightbox %}
 
 ### Custom File
-{:.no-toc}
 
 Create a file in `src/_data/` with an `lb-` prefix:
 
@@ -555,7 +518,6 @@ Embed Google Slides. 📽️
 Default aspect ratio is 16:9. Options: `is-16-by-9`, `is-4-by-3`, `is-1-by-1`.
 
 #### 16:9
-{:.no-toc}
 
 {% code "Default ratio" %}
 {% raw %}
@@ -567,7 +529,6 @@ Default aspect ratio is 16:9. Options: `is-16-by-9`, `is-4-by-3`, `is-1-by-1`.
 {% prezo "blinged-macmini" %}
 
 #### 4:3
-{:.no-toc}
 
 {% code "4:3 ratio" %}
 {% raw %}
@@ -579,7 +540,6 @@ Default aspect ratio is 16:9. Options: `is-16-by-9`, `is-4-by-3`, `is-1-by-1`.
 {% prezo "one-awesome-prezo", "prezos", "is-4-by-3" %}
 
 #### 1:1
-{:.no-toc}
 
 {% code "1:1 ratio" %}
 {% raw %}
@@ -606,7 +566,6 @@ ext_css:
 This loads `/assets/ext/css/custom.css` after `main.css`. 🎨
 
 ### Rubik Cube
-{:.no-toc}
 
 Styled with `custom.css`:
 
@@ -627,7 +586,6 @@ Styled with `custom.css`:
 </div>
 
 ### Fancy List
-{:.no-toc}
 
 Styled with `fancy-list.css`:
 
@@ -649,14 +607,12 @@ ext_js:
 This loads `/assets/ext/js/custom.js` before the closing `</body>` tag. ⚡
 
 ### XMLHttpRequest
-{:.no-toc}
 
 <button id="site-button-ajax" type="button">
     Site Info (AJAX)
 </button>
 
 ### Fetch API
-{:.no-toc}
 
 <button id="site-button-fetch" type="button">
     Site Info (Fetch)
@@ -670,7 +626,6 @@ This loads `/assets/ext/js/custom.js` before the closing `</body>` tag. ⚡
 Run Quirky in a container with [Podman](https://podman.io/). 📦
 
 ### Images
-{:.no-toc}
 
 The repo ships two Containerfiles:
 
@@ -680,7 +635,6 @@ The repo ships two Containerfiles:
   development.
 
 ### Build and Run
-{:.no-toc}
 
 {% code "Podman" %}
 ```bash
@@ -706,7 +660,6 @@ Opens at [http://localhost:8080](http://localhost:8080). The
 ## More Snippets
 
 ### Bash
-{:.no-toc}
 
 {% code "Bash" %}
 ```bash
@@ -727,7 +680,6 @@ say_howdy $1
 ---
 
 ### C
-{:.no-toc}
 
 {% code "C" %}
 ```c
@@ -747,7 +699,6 @@ int main(int argc, char **argv) {
 ---
 
 ### C++
-{:.no-toc}
 
 {% code "C++" %}
 ```c++
@@ -768,7 +719,6 @@ int main(int argc, char** argv) {
 ---
 
 ### Dart
-{:.no-toc}
 
 {% code "Dart" %}
 ```dart
@@ -789,7 +739,6 @@ void main(List<String> args) {
 ---
 
 ### Go
-{:.no-toc}
 
 {% code "Go" %}
 ```go
@@ -813,7 +762,6 @@ func main() {
 ---
 
 ### HTML
-{:.no-toc}
 
 {% code "HTML" %}
 ```html
@@ -833,7 +781,6 @@ func main() {
 ---
 
 ### JSON
-{:.no-toc}
 
 {% code "JSON" %}
 ```json
@@ -858,7 +805,6 @@ func main() {
 ---
 
 ### Java
-{:.no-toc}
 
 {% code "Java" %}
 ```java
@@ -877,7 +823,6 @@ public class Howdy {
 ---
 
 ### JavaScript
-{:.no-toc}
 
 {% code "JavaScript" %}
 ```javascript
@@ -897,7 +842,6 @@ sayHowdy(process.argv[2]);
 ---
 
 ### Kotlin
-{:.no-toc}
 
 {% code "Kotlin" %}
 ```kotlin
@@ -915,7 +859,6 @@ fun main(args: Array<String>): Int {
 ---
 
 ### Markdown
-{:.no-toc}
 
 {% code "Markdown" %}
 ```markdown
@@ -931,7 +874,6 @@ fun main(args: Array<String>): Int {
 ---
 
 ### Python
-{:.no-toc}
 
 {% code "Python" %}
 ```python
@@ -951,7 +893,6 @@ say_howdy(sys.argv[1])
 ---
 
 ### SCSS
-{:.no-toc}
 
 {% code "SCSS" %}
 ```scss
@@ -973,7 +914,6 @@ say_howdy(sys.argv[1])
 ---
 
 ### SQL
-{:.no-toc}
 
 {% code "SQL" %}
 ```sql
@@ -988,7 +928,6 @@ AND price <= 10000
 ---
 
 ### YAML
-{:.no-toc}
 
 {% code "YAML" %}
 ```yaml

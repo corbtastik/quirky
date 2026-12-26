@@ -18,7 +18,6 @@ Eleventy's dev server so you can edit with a container in the loop.
 Podman rather than Docker, so none of this needs a daemon or root.
 
 ### Files
-{:.no-toc}
 
 1. **`Containerfile`** - the production image. Multi-stage: Node builds, nginx
    serves, and the toolchain is left behind in the first stage.
@@ -31,7 +30,6 @@ Podman rather than Docker, so none of this needs a daemon or root.
 ---
 
 ### Production
-{:.no-toc}
 
 {% code "Build and run" %}
 ```bash
@@ -46,7 +44,6 @@ on 8080. Nothing in it needs root.
 ---
 
 ### Development
-{:.no-toc}
 
 {% code "Build and run with live reload" %}
 ```bash
@@ -73,7 +70,6 @@ when you want live reload.
 ---
 
 ### The GitHub page
-{:.no-toc}
 
 The build reads the GitHub API to fill `/github/`. It does not have to
 succeed: `src/_data/repos.js` falls back to `_cache/github-repos.json`, which
@@ -89,7 +85,6 @@ podman build --build-arg GITHUB_TOKEN="$GITHUB_TOKEN" -t quirky .
 ---
 
 ### Checking it
-{:.no-toc}
 
 {% code "Verify the image" %}
 ```bash
@@ -107,7 +102,6 @@ podman run --rm quirky id
 ---
 
 ### Pods
-{:.no-toc}
 
 Podman can hand the running container straight to systemd or Kubernetes.
 

@@ -19,7 +19,6 @@ Shows images inline. Click to enlarge. Click again to shrink. 📷
 2. Use the `imageGrid` shortcode.
 
 ### Default
-{:.no-toc}
 
 Uses `src/_data/ig-images.yml`:
 
@@ -33,7 +32,6 @@ Uses `src/_data/ig-images.yml`:
 {% imageGrid %}
 
 ### Custom File
-{:.no-toc}
 
 Create a file in `src/_data/` with an `ig-` prefix:
 

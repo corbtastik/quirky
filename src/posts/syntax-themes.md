@@ -24,7 +24,6 @@ Syntax themes map colors to code tokens like keywords, strings, and comments.
 ---
 
 ### Custom Syntax Theme
-{:.no-toc}
 
 1. Add an entry to a group in `src/_data/themes.json`.
 2. Set the `sh*` colors for **light** and **dark** modes.
@@ -43,7 +42,6 @@ brand:
 ---
 
 ### Syntax Swatches
-{:.no-toc}
 
 These swatches show the current syntax theme colors. Each shows the token name and CSS selector.
 
@@ -52,7 +50,6 @@ These swatches show the current syntax theme colors. Each shows the token name a
 ---
 
 ### Snippets
-{:.no-toc}
 
 > Click the header to copy code. 📋
 

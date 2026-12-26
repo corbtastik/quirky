@@ -6,7 +6,7 @@
    HTML block, leaving Markdown to wrap the rest in <p> tags. #}
 <div id="theme-sampler" class="theme-sampler">
 {%- for group in themes.groups %}
-    <h4 class="no-toc">{{ group.label }}</h4>
+    <h4>{{ group.label }}</h4>
     <div class="theme-pills">
 {%- for theme in group.themes %}
         <span class="quirky-pill theme-pill" data-theme="{{ theme.id }}">{{ theme.id }}</span>
